@@ -10,6 +10,15 @@ Copy for the #BuildHybridAI 2026 submission form, plus a script for the demo vid
 - **Chrome Web Store:** submitted for review in November 2026 (the same build as the zip above). Until it is approved, install the zip with Load unpacked.
 - **Try it with nothing to install:** https://tripwire-buildhybridai.web.app/demo/ (the practice pages run Tripwire in the page, through Firebase AI Logic)
 
+## Verified, and not yet verified
+
+| Verified (results files in `eval-results/`) | Not verified yet |
+| --- | --- |
+| Gemini Nano held-out set on the final code: 28/28 scams, 0/39 false alarms | Use by people in the target age group |
+| Cloud-only on the final code: 27/28, 1 caution on a Wikipedia page after a quota failure | The Android app on a real phone (it builds and its 38 tests pass) |
+| Main corpus in the built extension: 25/25, 0/25, 3,664 vs 23,330 bytes sent | Chrome Web Store install (submitted, in review) |
+| 294 unit tests, 42 security-rules tests, 16-step browser run with 0 accessibility problems, live checks against the real Firebase project | Webmail on real mailboxes |
+
 ## In three lines
 
 1. **Gemini Nano is the privacy gate, not just the fast path.** It decides most pages on the computer; when it is unsure, it points out the personal details, code removes them, a leak check runs, and only then does a copy go to the cloud model. A receipt shows the person exactly what was sent. On our corpus: the same 25 of 25 scams caught, with 3,664 bytes sent instead of 23,330 (84 percent less).
@@ -84,7 +93,7 @@ TypeScript (strict), Manifest V3 with WXT, React, Shadow DOM for the in-page UI,
 
 ## Results
 
-- **Main corpus (25 scams, 25 ordinary messages), Gemini Nano inside the built extension (latest run, 28 Nov):** 25 of 25 flagged, 0 false alarms. 35 of the 50 were decided on the device, 8 needed no model and 7 went to the cloud: 3,664 redacted bytes sent, against 23,330 for the same corpus with no on-device model (84 percent less), with the same detection ([eval-results/extension-on-device.json](../eval-results/extension-on-device.json)).
+- **Main corpus (25 scams, 25 ordinary messages), Gemini Nano inside the built extension (latest run, 27 Nov, US time):** 25 of 25 flagged, 0 false alarms. 35 of the 50 were decided on the device, 8 needed no model and 7 went to the cloud: 3,664 redacted bytes sent, against 23,330 for the same corpus with no on-device model (84 percent less), with the same detection ([eval-results/extension-on-device.json](../eval-results/extension-on-device.json)).
 - **The privacy gate, measured:** 3,664 redacted bytes left the device, against 23,330 when the same corpus runs with no on-device model. About 84 percent less, with the same detection.
 - **Held-out test:** scam messages kept apart from the tuning corpus (later rounds were reviewed after they ran; see the README) plus real public pages fetched live (IRS, SSA and Apple pages about scams, Wikipedia, bank and payment sign-in pages, a remote-access vendor, news). After the first redesign: 16 of 16 scams flagged (14 of them on the device, nothing sent), 0 false alarms on the 28 pages that loaded, median check 3.7 seconds.
 - **What the AI adds:** on the held-out set, the built-in rules alone catch 3 of 28 scams; with Gemini Nano first, 28 of 28; on a computer without Gemini Nano (the stricter gate, then the redacted cloud check), 27 of 28, and the run records why each miss happened. With Gemini Nano, no false alarms on the real pages; without it, one caution on a Wikipedia article about wire transfers, decided by the rules after the free cloud quota ran out. Both runs are on the final code (28 Nov).

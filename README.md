@@ -210,7 +210,7 @@ Limits, stated plainly: text inside images, or inside a frame from another site,
 2. Open `chrome://extensions`, turn on **Developer mode** (top right), click **Load unpacked** and choose the unzipped folder.
 3. Setup opens by itself. To try it, open a [practice page](https://tripwire-buildhybridai.web.app/demo/).
 
-This is the release build: it is connected to the live Firebase project and contains no debug token (App Check comes from reCAPTCHA on the hosted site). Tripwire was submitted to the Chrome Web Store on 28 Nov 2026 and is in review; until it is approved, install this zip. [docs/STORE.md](docs/STORE.md) has the listing.
+This is the release build: it is connected to the live Firebase project and contains no debug token (App Check comes from reCAPTCHA on the hosted site). Tripwire was submitted to the Chrome Web Store on 28 Nov 2026 and is in review; until it is approved, install this zip. [docs/STORE.md](docs/STORE.md) has the listing. The `AIza…` key inside the zip is Firebase's public web configuration, which every Firebase web app ships; it is not a secret, and App Check (enforced on AI Logic and Firestore) is what keeps other apps from using this project.
 
 ## Run it from source
 
