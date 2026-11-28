@@ -17,6 +17,7 @@ PLAN = [
     ('09-family-answers', 0, 7.5, 'The family page · they answer the hold: keep it on hold for 30 minutes', '11', 1.5),
     ('09b-pause-updates', 0, 3.5, 'Back on their computer · the pause now says the family asked them to wait', '12', 0.4),
     ('10-call-check', 5, 18.5, 'Is this call a scam? · taps only, and a receipt of exactly what was sent', '13', 2.0),
+    ('10b-results', 0, 14.1, 'Held-out test: scams never used while building Tripwire, and 39 real public websites', 'results', 0.4),
     ('11-hybrid', 0, 8.0, '', '14', 0.4),
     ('12-close', 0, 6.0, '', '15', 0.4),
 ]

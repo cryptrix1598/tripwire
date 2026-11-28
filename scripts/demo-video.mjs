@@ -338,6 +338,17 @@ try {
     await page.waitForTimeout(5500);
   });
 
+  if (!FAMILY) await scene('10b-results', async (page) => {
+    const rows = [['Tested on scams it had never seen', '', 34, '#c9d6ee'], ['28 / 28', 'scams caught, with Gemini Nano', 88, '#f3f6fc'], ['0', 'false alarms on 39 real websites', 88, '#f3f6fc'], ['3 / 28', 'caught by simple rules alone', 60, '#9fb3d9']];
+    const html = rows.map(([big, small, size, color], i) => `<div id="r${i}" style="display:flex;align-items:baseline;gap:28px;margin:0 0 22px;opacity:0;transform:translateY(12px);transition:opacity .7s,transform .7s"><span style="font-size:${size}px;color:${color}">${big}</span><span style="font-size:36px;color:#c9d6ee">${small}</span></div>`).join('');
+    await page.setContent(`<html><body style="margin:0;height:100vh;display:flex;align-items:center;background:#15315f;font-family:'Segoe UI',system-ui,sans-serif;font-weight:600"><div style="padding:0 120px">${html}</div></body></html>`);
+    for (let i = 0; i < rows.length; i++) {
+      await page.waitForTimeout(i === 0 ? 300 : 2600);
+      await page.evaluate((k) => { const el = document.getElementById(`r${k}`); el.style.opacity = '1'; el.style.transform = 'none'; }, i);
+    }
+    await page.waitForTimeout(5000);
+  });
+
   await card('11-hybrid', [[52, 'Gemini Nano decides on your computer.'], [40, 'Only when it is unsure does a redacted copy go to the cloud, and Tripwire shows exactly what was sent.', '#c9d6ee'], [34, 'Same 25 of 25 scams caught, with 3,664 bytes sent instead of 22,018: 83% less', '#f3f6fc'], [30, 'Firebase AI Logic hybrid inference · App Check · Remote Config', '#9fb3d9']], 8000);
   await card('12-close', [[72, 'Tripwire'], [40, 'Free and open source · English, Spanish and French · for Chrome', '#c9d6ee'], [32, 'github.com/cryptrix1598/tripwire', '#9fb3d9']], 6000);
 } finally {
