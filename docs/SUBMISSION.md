@@ -6,6 +6,7 @@ Copy for the #BuildHybridAI 2026 submission form, plus a script for the demo vid
 - **Repository:** https://github.com/cryptrix1598/tripwire (Apache-2.0)
 - **Hosted family page:** https://tripwire-buildhybridai.web.app
 - **Install the extension without building:** https://github.com/cryptrix1598/tripwire/blob/main/release/tripwire-chrome.zip (unzip, then Load unpacked in chrome://extensions)
+- **Chrome Web Store:** submitted for review in November 2026 (the same build as the zip above). Until it is approved, install the zip with Load unpacked.
 - **Try it with nothing to install:** https://tripwire-buildhybridai.web.app/demo/ (the practice pages run Tripwire in the page, through Firebase AI Logic)
 
 ## In three lines
@@ -109,7 +110,7 @@ Test on data you did not write for. And hybrid inference is most interesting whe
 
 ## What's next
 
-Running the Android app on real phones (its "Is this a scam?" check for texts and calls, and the family viewer), push alerts, more languages than English, Spanish and French, and testing with older users and their families.
+Getting through Chrome Web Store review (submitted), so a family can install Tripwire for a parent in one click. Running the Android app on real phones (its "Is this a scam?" check for texts and calls, and the family viewer), push alerts, more languages than English, Spanish and French, and testing with older users and their families.
 
 ---
 
