@@ -20,7 +20,7 @@ Why the modes are pinned instead of `PREFER_ON_DEVICE`: each step has one place 
 
 On public data we did not write (300 texts from the UCI SMS Spam Collection): 0 false alarms in 150 ordinary texts, 37 of 150 spam flagged; most missed spam is marketing, and 21 "you have won, call this number" texts are a gap we name.
 
-- **Built during the submission period:** first commit 14 Nov 2026; everything here was written between 14 and 30 Nov 2026.
+- **Built during the submission period:** work began on 13 Nov 2026, after the contest opened on 11 Nov; the first commit (14 Nov) already holds those first two days of work, and everything since is in the history.
 
 ## Tagline
 
