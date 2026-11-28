@@ -16,7 +16,7 @@ PLAN = [
     ('08-bank-transfer', 0, 6.5, 'Their own bank, a new payee · one question and a five-minute hold', '10', 0.4),
     ('09-family-answers', 0, 7.5, 'The family page · they answer the hold: keep it on hold for 30 minutes', '11', 1.5),
     ('09b-pause-updates', 0, 3.5, 'Back on their computer · the pause now says the family asked them to wait', '12', 0.4),
-    ('10-call-check', 5, 18.5, 'Is this call a scam? · taps only, and a receipt of exactly what was sent', '13', 2.0),
+    ('10-call-check', 5, 22.0, 'Is this call a scam? · taps only, and a receipt of exactly what was sent', '13', 4.0),
     ('10b-results', 0, 16.5, 'Held-out set: 28 scams, 27 real public websites and 12 everyday messages', 'results', 0.4),
     ('11-hybrid', 0, 8.3, '', '14', 0.4),
     ('12-close', 0, 6.0, '', '15', 0.4),
