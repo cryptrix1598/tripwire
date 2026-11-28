@@ -12,7 +12,7 @@ PLAN = [
     ('01-problem', 0, 6.0, ''),
     ('02-scam-message', 0, 21.0, 'A fake bank text · Gemini Nano decided on the computer, nothing was sent'),
     ('13-offline', 9, 9.0, 'Internet cut off for the whole browser · Gemini Nano still pauses the scam email'),
-    ('03-ordinary-checkout', 0, 7.5, 'An ordinary checkout · a quick check, then no warning, even while a card number is typed'),
+    ('03-ordinary-checkout', 8.5, 7.5, 'An ordinary checkout · a quick check, then no warning, even while a card number is typed'),
     ('04-tech-support-call', 0, 10.5, 'Fake tech support · the phone link is paused before it dials'),
     ('05-gift-card-code', 0, 8.0, 'Pay us in gift cards · the code box is paused'),
     ('06-crypto-wallet', 0, 7.5, 'A crypto investment that cannot lose · the wallet box is paused'),

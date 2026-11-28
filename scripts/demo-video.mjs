@@ -221,6 +221,9 @@ try {
     await page.goto('http://localhost:4174/shop.html');
     await page.waitForTimeout(1200);
     await clickOn(page, page.locator('#cc'));
+    // The box is read-only for the moment of the quick check; type once it opens again.
+    await page.waitForFunction(() => !document.querySelector('#cc').readOnly, null, { timeout: 30_000 });
+    await page.waitForTimeout(300);
     await page.keyboard.type('4111 1111 1111 1111', { delay: 70 });
     await page.waitForTimeout(3000);
   });
