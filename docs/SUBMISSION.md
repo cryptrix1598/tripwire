@@ -12,7 +12,7 @@ Copy for the #BuildHybridAI 2026 submission form, plus a script for the demo vid
 
 ## In three lines
 
-1. **Gemini Nano is the privacy gate, not just the fast path.** It decides most pages on the computer; when it is unsure, it points out the personal details, code removes them, a leak check runs, and only then does a copy go to the cloud model. A receipt shows the person exactly what was sent. On our corpus: the same 25 of 25 scams caught, with 3,664 bytes sent instead of 22,018 (83 percent less).
+1. **Gemini Nano is the privacy gate, not just the fast path.** It decides most pages on the computer; when it is unsure, it points out the personal details, code removes them, a leak check runs, and only then does a copy go to the cloud model. A receipt shows the person exactly what was sent. On our corpus: the same 25 of 25 scams caught, with 3,664 bytes sent instead of 23,330 (84 percent less).
 2. **It steps in at the moment money would leave,** not when a page loads: a card box, a gift-card code, a crypto wallet, a remote-access download, a phone link, a transfer to a new payee on the person's own bank, or gift cards worth $200+ in a real store's cart. The pause asks one question and holds "continue" for five minutes, and the family can answer the hold from their own page.
 3. **It is built against the scammer's script:** no pairing code within an hour of a warning, a newly paired family member cannot release a hold, and lowering protection alerts the family.
 
@@ -84,9 +84,9 @@ TypeScript (strict), Manifest V3 with WXT, React, Shadow DOM for the in-page UI,
 
 ## Results
 
-- **Main corpus (25 scams, 25 ordinary messages), Gemini Nano inside the built extension (latest run, 28 Nov):** 25 of 25 flagged, 0 false alarms. 35 of the 50 were decided on the device, 8 needed no model and 7 went to the cloud: 3,664 redacted bytes sent, against 22,018 for the same corpus with no on-device model (83 percent less), with the same detection ([eval-results/extension-on-device.json](../eval-results/extension-on-device.json)).
-- **The privacy gate, measured:** 3,664 redacted bytes left the device, against 22,018 when the same corpus runs with no on-device model. About 83 percent less, with the same detection.
-- **Held-out test:** scam messages never used for tuning plus 36 real public pages fetched live (IRS, SSA and Apple pages about scams, Wikipedia, bank and payment sign-in pages, a remote-access vendor, news). First round: 16 of 16 scams flagged (14 of them on the device, nothing sent), 0 false alarms on the 28 pages that loaded, median check 3.7 seconds.
+- **Main corpus (25 scams, 25 ordinary messages), Gemini Nano inside the built extension (latest run, 28 Nov):** 25 of 25 flagged, 0 false alarms. 35 of the 50 were decided on the device, 8 needed no model and 7 went to the cloud: 3,664 redacted bytes sent, against 23,330 for the same corpus with no on-device model (84 percent less), with the same detection ([eval-results/extension-on-device.json](../eval-results/extension-on-device.json)).
+- **The privacy gate, measured:** 3,664 redacted bytes left the device, against 23,330 when the same corpus runs with no on-device model. About 84 percent less, with the same detection.
+- **Held-out test:** scam messages kept apart from the tuning corpus (later rounds were reviewed after they ran; see the README) plus real public pages fetched live (IRS, SSA and Apple pages about scams, Wikipedia, bank and payment sign-in pages, a remote-access vendor, news). After the first redesign: 16 of 16 scams flagged (14 of them on the device, nothing sent), 0 false alarms on the 28 pages that loaded, median check 3.7 seconds.
 - **What the AI adds:** on the held-out set, the built-in rules alone catch 3 of 28 scams; with Gemini Nano first, 28 of 28; on a computer without Gemini Nano (the stricter gate, then the redacted cloud check), 26 of 28, and the run records why each miss happened. No false alarms on the real pages in any of the three.
 - **A fresh round, run once:** ten new scams and ten ordinary messages written after every other change. Gemini Nano first: 8 of 10 caught, 0 false alarms; rules alone: 0 of 10. The two misses are published, then fixed with regression tests. Run again after the fixes (no longer held out): 10 of 10, 0 false alarms.
 - **We publish the bad first run too.** Before the fixes it caught 6 of 10 and took 51 seconds on long pages. See "Challenges".
@@ -94,7 +94,7 @@ TypeScript (strict), Manifest V3 with WXT, React, Shadow DOM for the in-page UI,
 - **The built extension itself is what was measured above**, loaded over the DevTools protocol with Gemini Nano running in its offscreen document.
 - Every screen in English, Spanish and French; explanations run live in Spanish and French with nothing sent.
 - Fourteen hostile-page tests: a page that tells the model what to answer, repeats "scam" (or "this is not a scam") to look like advice, hides the ask under filler, or deletes the warning. None gets through quietly.
-- 294 unit tests (plus 38 for the Android app), 42 security-rules tests (including a limit of one family alert every 15 seconds, a pairing code that cannot be used up without creating a family link, and a family name that cannot carry a phone number), a 15-step end-to-end run, a live run against the real project, a test of the hosted demo with no extension, and an axe-core audit on every screen (WCAG 2.2 AA: 0 problems).
+- 294 unit tests (plus 38 for the Android app), 42 security-rules tests (including a limit of one family alert every 15 seconds, a pairing code that cannot be used up without creating a family link, and a family name that cannot carry a phone number), a 16-step end-to-end run, a live run against the real project, a test of the hosted demo with no extension, and an axe-core audit on every screen (WCAG 2.2 AA: 0 problems).
 
 ## Challenges
 
@@ -115,24 +115,26 @@ Getting through Chrome Web Store review (submitted), so a family can install Tri
 
 ---
 
-## Demo video (2:30) and voice-over script
+## Demo video (2:15) and voice-over
 
-The film is `video/tripwire-demo-4k60.mp4` (3840x2160, 60 fps), recorded by `scripts/demo-video.mjs` in Chrome with Gemini Nano (the two family scenes in Chromium against the live Firebase project) and cut by `scripts/demo-edit.py`. Every scene is captioned. Read the lines below at a calm pace; each fits its scene.
+https://www.youtube.com/watch?v=zf5iFWcPJ2M · recorded by `scripts/demo-video.mjs` in Chrome with Gemini Nano (the family scenes in Chromium against the live project), cut by `scripts/demo-edit.py` from the shared list in `scripts/demo_plan.py`, voiced by `scripts/demo-voice.py`. Voice-over generated with ElevenLabs.
 
-| Clip | Starts | Longest it can run | On screen | Voice-over |
-| --- | --- | --- | --- | --- |
-| 01.mp3 | 0:00 | 6.5 s | "Your mom gets a call…" | "Mom gets a call: her bank was hacked. Move your savings now, and tell no one." |
-| 02.mp3 | 0:07.5 | 4.5 s | The problem | "Scams like this cost older Americans billions every year." |
-| 03.mp3 | 0:13 | 19.5 s | A fake bank text, paused | "A fake bank text. Gemini Nano reads it right on the computer and pauses the page with one question. Checked on your device: nothing left the computer. "Why" shows the reasons, and one big button ends it." |
-| 04.mp3 | 0:33.5 | 7.5 s | Internet cut off | "Now the internet is cut off. The scam email is still paused, decided on the computer." |
-| 05.mp3 | 0:42 | 6 s | An ordinary checkout | "An ordinary checkout. A quick check, then nothing, even while typing a card." |
-| 06.mp3 | 0:49 | 9 s | Fake tech support | "Fake tech support. The phone number is paused before it can dial." |
-| 07.mp3 | 0:59 | 6.5 s | Gift-card code | "Pay us in gift cards? The code box is paused." |
-| 08.mp3 | 1:06.5 | 6 s | Crypto | "A crypto deal that can't lose? The wallet box is paused." |
-| 09.mp3 | 1:13.5 | 6.5 s | Gift cards at a store | "Eight hundred dollars in gift cards at a store: one question, five minutes to think." |
-| 10.mp3 | 1:21 | 6.5 s | Their own bank | "Her own bank, a new payee. One question, and a five-minute hold." |
-| 11.mp3 | 1:28.5 | 11.5 s | The family page | "Her family sees the hold on their own page, and keeps it on hold for thirty minutes." |
-| 12.mp3 | 1:41 | 3.5 s | The pause updates | "On Mom's screen, the pause updates." |
-| 13.mp3 | 1:45.5 | 26.5 s | Is this call a scam? | "During a call, she taps what the caller is saying. No typing. Tripwire says: hang up now. When it asks the cloud for a second opinion, she can see exactly what was sent, with her personal details already removed on the computer." |
-| 14.mp3 | 2:13 | 8 s | How the hybrid works | "Gemini Nano decides on the computer. The cloud only sees a redacted copy. Eighty-three percent less data." |
-| 15.mp3 | 2:22 | 7 s | Close | "Tripwire. Free and open source, in English, Spanish and French." |
+| Clip | Scene | Voice-over |
+| --- | --- | --- |
+| 01 | The call | "Mom gets a call: her bank was hacked. Move your savings now, and tell no one." |
+| 02 | The problem | "Scams like this cost older Americans billions every year." |
+| intro | What Tripwire does | "Tripwire is a free Chrome extension for older adults and their families. It stays quiet while you browse, and steps in at the moment a scam asks for money. Google's Gemini Nano checks right on your computer, so what you do stays private." |
+| 03 | A fake bank text | "A fake bank text. Gemini Nano reads it right on the computer and pauses the page with one question. Checked on your device: nothing left the computer. 'Why' shows the reasons, and one big button ends it." |
+| 04 | Internet cut off | "Now the internet is cut off. The scam email is still paused, decided on the computer." |
+| 05 | An ordinary checkout | "An ordinary checkout. A quick check, then nothing, even while typing a card." |
+| 06 | Fake tech support | "Fake tech support. The phone number is paused before it can dial." |
+| 07 | Gift-card code | "Pay us in gift cards? The code box is paused." |
+| 08 | Crypto | "A crypto deal that can't lose? The wallet box is paused." |
+| 09 | Gift cards at a store | "Eight hundred dollars in gift cards at a store: one question, five minutes to think." |
+| 10 | Their own bank | "Her own bank, a new recipient. One question, and a five-minute hold." |
+| 11 | The family page | "Her family sees the hold on their own page, and keeps it on hold for thirty minutes." |
+| 12 | The pause updates | "On Mom's screen, the pause updates." |
+| 13 | Is this call a scam? | "During a call, she taps what the caller is saying. No typing. Tripwire says: hang up now. When it asks the cloud for a second opinion, she can see exactly what was sent, with her personal details already removed on the computer." |
+| results | Results | "We tested Tripwire on a separate set of twenty-eight scams. With Gemini Nano, it caught all twenty-eight, with zero false alarms on twenty-seven real websites and twelve everyday messages. Simple rules alone caught just three." |
+| 14 | How the hybrid works | "Gemini Nano decides on the computer. The cloud only sees a redacted copy. Eighty-four percent less data." |
+| 15 | Close | "Tripwire. Free and open source, in English, Spanish and French." |

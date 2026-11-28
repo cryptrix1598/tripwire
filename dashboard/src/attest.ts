@@ -17,6 +17,8 @@ const env = import.meta.env as Record<string, string | undefined>;
 // Tripwire's own ID (fixed by the manifest key), plus any extra IDs, such as a store listing's.
 const allowedIds = [
   extensionKey.id,
+  // The Chrome Web Store listing (the store assigns its own ID).
+  'kogkolidoemfofpfppmifbmogipahagn',
   ...(env.WXT_EXTENSION_IDS ?? '')
     .split(',')
     .map((s) => s.trim())

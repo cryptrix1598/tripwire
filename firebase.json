@@ -15,7 +15,7 @@
     "headers": [
       {
         "source": "/attest.html",
-        "headers": [{ "key": "Content-Security-Policy", "value": "frame-ancestors 'self' chrome-extension://hchccgnaaficboghbjihnhgjioidaphf" }]
+        "headers": [{ "key": "Content-Security-Policy", "value": "frame-ancestors 'self' chrome-extension://hchccgnaaficboghbjihnhgjioidaphf chrome-extension://kogkolidoemfofpfppmifbmogipahagn" }]
       },
       {
         "source": "**",
