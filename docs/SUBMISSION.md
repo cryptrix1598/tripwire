@@ -3,7 +3,7 @@
 Copy for the #BuildHybridAI 2026 submission form, plus a script for the demo video (3 minutes at most).
 
 - **Tracks:** Web / Chrome. The repo also has an Android app ("Is this a scam?" for the person, and the family viewer); it builds and its unit tests pass, but it has not been run on a phone yet.
-- **Demo video (2:18):** https://www.youtube.com/watch?v=hLdJ-G6cLs0
+- **Demo video (2:21):** https://www.youtube.com/watch?v=hLdJ-G6cLs0
 - **Repository:** https://github.com/cryptrix1598/tripwire (Apache-2.0)
 - **Hosted family page:** https://tripwire-buildhybridai.web.app
 - **Install the extension without building:** https://github.com/cryptrix1598/tripwire/blob/main/release/tripwire-chrome.zip (unzip, then Load unpacked in chrome://extensions)
@@ -115,7 +115,7 @@ Getting through Chrome Web Store review (submitted), so a family can install Tri
 
 ---
 
-## Demo video (2:18) and voice-over
+## Demo video (2:21) and voice-over
 
 https://www.youtube.com/watch?v=hLdJ-G6cLs0 · recorded by `scripts/demo-video.mjs` in Chrome with Gemini Nano (the family scenes in Chromium against the live project), cut by `scripts/demo-edit.py` from the shared list in `scripts/demo_plan.py`, voiced by `scripts/demo-voice.py`. Voice-over generated with ElevenLabs.
 
