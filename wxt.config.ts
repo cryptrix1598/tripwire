@@ -19,7 +19,7 @@ export default defineConfig({
     description:
       'Steps in at the exact moment you are about to fall for a scam. Checks pages privately on your own computer first.',
     minimum_chrome_version: '139',
-    ...(mode === 'store' ? {} : { key }),
+    ...(mode === 'store' && !process.env.TRIPWIRE_KEEP_KEY ? {} : { key }),
     permissions: ['storage', 'offscreen', 'downloads', 'activeTab', 'contextMenus'],
     action: {
       default_title: 'Tripwire',

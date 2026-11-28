@@ -201,7 +201,7 @@ export const FR: LocaleBundle = {
       momentsLabel: 'Il vous arrête avant de :',
     },
     privacy: {
-      title: 'Vos e-mails ne quittent jamais votre ordinateur sans que les données personnelles soient retirées',
+      title: 'Vos e-mails sont d’abord vérifiés sur votre propre ordinateur',
       body: 'Tripwire lit les pages sur votre propre ordinateur. S’il veut un deuxième avis, il retire d’abord les noms, numéros de téléphone, e-mails, adresses et numéros de carte, et seulement ensuite il demande.',
       modelTitle: 'Vérification privée sur cet ordinateur',
       modelReady: 'Prêt. Les vérifications se font sur cet ordinateur.',

@@ -259,7 +259,7 @@ export const ONBOARDING = {
     momentsLabel: 'It pauses you before:',
   },
   privacy: {
-    title: 'Your emails never leave your device unless personal info is removed first',
+    title: 'Your emails are checked on your own computer first',
     body: 'Tripwire reads pages on your own computer. If it wants a second opinion, it first removes names, phone numbers, emails, addresses, and card numbers, and only then asks.',
     modelTitle: 'Private checking on this computer',
     modelReady: 'Ready. Checks run on this computer.',

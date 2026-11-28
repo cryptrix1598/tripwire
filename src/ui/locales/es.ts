@@ -201,7 +201,7 @@ export const ES: LocaleBundle = {
       momentsLabel: 'Le hace una pausa antes de:',
     },
     privacy: {
-      title: 'Sus correos nunca salen de su computadora sin quitarles antes los datos personales',
+      title: 'Sus correos se revisan primero en su propia computadora',
       body: 'Tripwire lee las páginas en su propia computadora. Si quiere una segunda opinión, primero quita nombres, teléfonos, correos, direcciones y números de tarjeta, y solo entonces pregunta.',
       modelTitle: 'Revisión privada en esta computadora',
       modelReady: 'Listo. Las revisiones se hacen en esta computadora.',
