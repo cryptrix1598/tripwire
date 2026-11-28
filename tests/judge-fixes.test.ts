@@ -4,7 +4,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { BENIGN_SAMPLES, SCAM_SAMPLES } from '../corpus/index';
 import { DEFAULT_CONFIG, mergeConfig } from '../src/config/defaults';
-import { flagsFor } from '../src/ui/kit';
+import { flagsFor, withoutRepeats } from '../src/ui/kit';
 import { fromOwnPage } from '../src/messaging';
 import { createCloudCache, QUOTA_REST_MS } from '../src/inference/cloudCache';
 import { PrivacyInvariantError, type AiEngine, type OnDeviceStatus } from '../src/inference/engine';
@@ -220,5 +220,18 @@ describe('a plain checkout is never paused on Nano doubt', () => {
     const e = engine('available', async () => triage(90, 0.5, 'payment_request'), unsureCloud(20));
     const v = await assess({ text: CHECKOUT, hostname: 'shop.example', trigger: 'card_entry' }, deps(e));
     expect(v.state).not.toBe('tripped');
+  });
+});
+
+describe('the same reason is not shown twice', () => {
+  it('drops a near-repeat, keeps different reasons', () => {
+    const out = withoutRepeats([
+      'They told you to keep the conversation a secret from family and your real bank.',
+      'It tells you to keep the information secret from your bank.',
+      'It asks for your card number and PIN.',
+      'It asks you to read out a code sent to your phone.',
+    ]);
+    expect(out).toHaveLength(3);
+    expect(out[1]).toMatch(/card number/);
   });
 });

@@ -131,8 +131,25 @@ const specificity = (flag: string) => {
   return i < 0 ? SPECIFIC.length : i;
 };
 
+const STOP = new Set(['from', 'your', 'that', 'this', 'with', 'they', 'them', 'there', 'have', 'what', 'about', 'into', 'than', 'will', 'just']);
+const words = (f: string) => new Set((f.toLowerCase().match(/[a-zà-ÿ]{4,}/g) ?? []).filter((w) => !STOP.has(w)));
+
+/** Drops a reason that mostly repeats an earlier one ("They told you to keep it secret" / "It tells you to keep it secret"). */
+export function withoutRepeats(flags: string[]): string[] {
+  const kept: { f: string; w: Set<string> }[] = [];
+  for (const f of flags) {
+    const w = words(f);
+    const repeat = kept.some((k) => {
+      const shared = [...w].filter((x) => k.w.has(x)).length;
+      return w.size > 0 && shared / Math.min(w.size, k.w.size || 1) >= 0.6;
+    });
+    if (!repeat) kept.push({ f, w });
+  }
+  return kept.map((k) => k.f);
+}
+
 export function flagsFor(verdict: Verdict): string[] {
-  const flags = verdict.redFlags.filter((f) => typeof f === 'string' && f.trim().length > 0).slice(0, 4);
+  const flags = withoutRepeats(verdict.redFlags.filter((f) => typeof f === 'string' && f.trim().length > 0)).slice(0, 4);
   if (flags.length === 0) return [WHY.noFlags];
   // A transfer's reasons are already in order (the content script puts the strongest first).
   if (verdict.trigger === 'money_transfer') return flags;

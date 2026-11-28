@@ -16,8 +16,8 @@ Copy for the #BuildHybridAI 2026 submission form, plus a script for the demo vid
 | --- | --- |
 | Gemini Nano held-out set on the final code: 28/28 scams, 0/39 false alarms (the newest round, on its first run before any fix: 8/10) | Use by people in the target age group |
 | Cloud-only on the final code: 27/28, 1 caution on a Wikipedia page after a quota failure | The Android app on a real phone (it builds and its 38 tests pass) |
-| Main corpus in the built extension: 25/25, 0/25, 3,664 vs 23,330 bytes sent (the cloud-only baseline predates the final router refactor, which did not change redaction or the cloud prompt) | Chrome Web Store install (submitted, in review) |
-| 294 unit tests, 42 security-rules tests, 16-step browser run with 0 accessibility problems, live checks against the real Firebase project | Webmail on real mailboxes |
+| Main corpus in the built extension: 25/25, 0/25, 3,664 vs 23,330 bytes sent (both on the final code) | Chrome Web Store install (submitted, in review) |
+| 295 unit tests, 42 security-rules tests, 16-step browser run with 0 accessibility problems, live checks against the real Firebase project | Webmail on real mailboxes |
 
 ## In three lines
 
@@ -93,17 +93,21 @@ TypeScript (strict), Manifest V3 with WXT, React, Shadow DOM for the in-page UI,
 
 ## Results
 
-- **Main corpus (25 scams, 25 ordinary messages), Gemini Nano inside the built extension (latest run, 27 Nov, US time):** 25 of 25 flagged, 0 false alarms. 35 of the 50 were decided on the device, 8 needed no model and 7 went to the cloud: 3,664 redacted bytes sent, against 23,330 for the same corpus with no on-device model (84 percent less), with the same detection ([eval-results/extension-on-device.json](../eval-results/extension-on-device.json)).
-- **The privacy gate, measured:** 3,664 redacted bytes left the device, against 23,330 when the same corpus runs with no on-device model. About 84 percent less, with the same detection.
-- **Held-out test:** scam messages kept apart from the tuning corpus (later rounds were reviewed after they ran; see the README) plus real public pages fetched live (IRS, SSA and Apple pages about scams, Wikipedia, bank and payment sign-in pages, a remote-access vendor, news). After the first redesign: 16 of 16 scams flagged (14 of them on the device, nothing sent), 0 false alarms on the 28 pages that loaded, median check 3.7 seconds.
-- **What the AI adds:** on the held-out set, the built-in rules alone catch 3 of 28 scams; with Gemini Nano first, 28 of 28; on a computer without Gemini Nano (the stricter gate, then the redacted cloud check), 27 of 28, and the run records why each miss happened. With Gemini Nano, no false alarms on the real pages; without it, one caution on a Wikipedia article about wire transfers, decided by the rules after the free cloud quota ran out. Both runs are on the final code (28 Nov).
-- **A fresh round, run once:** ten new scams and ten ordinary messages written after every other change. Gemini Nano first: 8 of 10 caught, 0 false alarms; rules alone: 0 of 10. The two misses are published, then fixed with regression tests. Run again after the fixes (no longer held out): 10 of 10, 0 false alarms.
-- **We publish the bad first run too.** Before the fixes it caught 6 of 10 and took 51 seconds on long pages. See "Challenges".
-- **A third held-out round, written after all tuning and run once:** 12 of 12 new kinds of scam paused, 0 false alarms on 12 ordinary messages chosen to look like scams.
-- **The built extension itself is what was measured above**, loaded over the DevTools protocol with Gemini Nano running in its offscreen document.
-- Every screen in English, Spanish and French; explanations run live in Spanish and French with nothing sent.
-- Fourteen hostile-page tests: a page that tells the model what to answer, repeats "scam" (or "this is not a scam") to look like advice, hides the ask under filler, or deletes the warning. None gets through quietly.
-- 294 unit tests (plus 38 for the Android app), 42 security-rules tests (including a limit of one family alert every 15 seconds, a pairing code that cannot be used up without creating a family link, and a family name that cannot carry a phone number), a 16-step end-to-end run, a live run against the real project, a test of the hosted demo with no extension, and an axe-core audit on every screen (WCAG 2.2 AA: 0 problems).
+| Test (results files in `eval-results/`) | Scams caught | False alarms |
+| --- | --- | --- |
+| Held-out set, Gemini Nano first, final code | 28 / 28 | 0 / 39 (27 real websites, 12 everyday messages) |
+| Same set, no Gemini Nano (cloud only) | 27 / 28 | 1 / 39 (a caution from the rules after a quota failure) |
+| Same set, simple rules only | 3 / 28 | 0 / 39 |
+| Newest round, first run, before any fix | 8 / 10 | 0 / 10 |
+| Main corpus in the built extension | 25 / 25 | 0 / 25 |
+| Phone calls described by taps, Gemini Nano | 12 / 12 | 0 / 8 |
+| Public SMS data we did not write (UCI, 300 texts) | 37 / 150 spam (most of the rest are ads) | 0 / 150 |
+
+**Privacy, measured:** on the main corpus, 3,664 redacted bytes left the computer, against 23,330 with no on-device model: about 84 percent less, with the same detection.
+
+**What we got wrong, and published:** the first held-out run caught 6 of 10 and took 51 seconds on long pages; the newest round caught 8 of 10 on its first run; the cloud-only path hits the free quota under bursts; and short "you have won, call this number" texts slip past the keyword gate. Each is in the README with what changed.
+
+**Engineering:** 295 unit tests (plus 38 for the Android app), 42 security-rules tests, a 16-step browser run with 0 accessibility problems, 14 hostile-page tests, live checks against the real Firebase project; every screen in English, Spanish and French.
 
 ## Challenges
 
