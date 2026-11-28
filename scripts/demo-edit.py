@@ -5,30 +5,12 @@ import subprocess
 from pathlib import Path
 
 RAW = Path('video/raw')
-FADE = 0.5
-# (scene, start second, seconds kept, caption)
-PLAN = [
-    ('00-hook', 0, 8.0, ''),
-    ('01-problem', 0, 6.0, ''),
-    ('02-scam-message', 0, 21.0, 'A fake bank text · Gemini Nano decided on the computer, nothing was sent'),
-    ('13-offline', 9, 9.0, 'Internet cut off for the whole browser · Gemini Nano still pauses the scam email'),
-    ('03-ordinary-checkout', 8.5, 7.5, 'An ordinary checkout · a quick check, then no warning, even while a card number is typed'),
-    ('04-tech-support-call', 0, 10.5, 'Fake tech support · the phone link is paused before it dials'),
-    ('05-gift-card-code', 0, 8.0, 'Pay us in gift cards · the code box is paused'),
-    ('06-crypto-wallet', 0, 7.5, 'A crypto investment that cannot lose · the wallet box is paused'),
-    ('07-gift-card-cart', 0, 8.0, 'Gift cards at a real store · an $800 cart gets the five-minute hold'),
-    ('08-bank-transfer', 0, 8.0, 'Their own bank, a new payee · one question and a five-minute hold'),
-    ('09-family-answers', 0, 13.0, 'The family page · they answer the hold: keep it on hold for 30 minutes'),
-    ('09b-pause-updates', 0, 5.0, 'Back on their computer · the pause now says the family asked them to wait'),
-    ('10-call-check', 0, 28.0, 'Is this call a scam? · taps only, and a receipt of exactly what was sent'),
-    ('11-hybrid', 0, 9.5, ''),
-    ('12-close', 0, 8.0, ''),
-]
+from demo_plan import FADE, PLAN
 NOTE = 'Practice pages recreating scam types the FTC warns about'
 
 shutil.copy('C:/Windows/Fonts/segoeuib.ttf', RAW / 'font.ttf')
 cut = []
-for name, start, keep, caption in PLAN:
+for name, start, keep, caption, _voice, _offset in PLAN:
     out = RAW / f'cut-{name}.mp4'
     # The scene at 90%, on a deep-blue frame, so the caption has its own band and covers nothing.
     vf = 'fps=60,scale=3456:1944:flags=lanczos,pad=3840:2160:192:24:color=0x15315f,format=yuv420p'

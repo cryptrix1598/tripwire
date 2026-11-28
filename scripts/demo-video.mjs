@@ -203,6 +203,16 @@ try {
 
   }
   await card('00-hook', [[64, 'Your mom gets a call.'], [44, '“Your bank account has been hacked. Move your savings to a safe account. Don’t tell anyone.”', '#c9d6ee']], 7000);
+  if (!FAMILY) await scene('00b-intro', async (page) => {
+    const lines = [[72, 'Tripwire', '#f3f6fc'], [42, 'A free Chrome extension for older adults and their families.', '#c9d6ee'], [42, 'Quiet while you browse. It steps in at the moment a scam asks for money.', '#c9d6ee'], [42, 'Gemini Nano checks on your own computer first, so what you do stays private.', '#c9d6ee']];
+    const html = lines.map(([size, text, color], i) => `<p id="l${i}" style="font-size:${size}px;color:${color};margin:0 0 ${size * 0.55}px;opacity:0;transform:translateY(12px);transition:opacity .7s,transform .7s">${text}</p>`).join('');
+    await page.setContent(`<html><body style="margin:0;height:100vh;display:flex;align-items:center;background:#15315f;font-family:'Segoe UI',system-ui,sans-serif;font-weight:600"><div style="padding:0 120px;max-width:1040px">${html}</div></body></html>`);
+    for (let i = 0; i < lines.length; i++) {
+      await page.waitForTimeout(i === 0 ? 300 : 3200);
+      await page.evaluate((k) => { const el = document.getElementById(`l${k}`); el.style.opacity = '1'; el.style.transform = 'none'; }, i);
+    }
+    await page.waitForTimeout(6000);
+  });
   await card('01-problem', [[56, 'Scams like this cost older Americans billions every year.'], [40, 'Tripwire steps in at the moment the money would leave.', '#c9d6ee']], 5500);
 
   if (!FAMILY) await scene('02-scam-message', async (page) => {
