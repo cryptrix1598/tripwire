@@ -3,6 +3,7 @@
 Copy for the #BuildHybridAI 2026 submission form, plus a script for the demo video (3 minutes at most).
 
 - **Tracks:** Web / Chrome. The repo also has an Android app ("Is this a scam?" for the person, and the family viewer); it builds and its unit tests pass, but it has not been run on a phone yet.
+- **Demo video (2:15):** https://www.youtube.com/watch?v=zf5iFWcPJ2M
 - **Repository:** https://github.com/cryptrix1598/tripwire (Apache-2.0)
 - **Hosted family page:** https://tripwire-buildhybridai.web.app
 - **Install the extension without building:** https://github.com/cryptrix1598/tripwire/blob/main/release/tripwire-chrome.zip (unzip, then Load unpacked in chrome://extensions)
