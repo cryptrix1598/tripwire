@@ -207,11 +207,14 @@ try {
     const lines = [[72, 'Tripwire', '#f3f6fc'], [42, 'A free Chrome extension for older adults and their families.', '#c9d6ee'], [42, 'Quiet while you browse. It steps in at the moment a scam asks for money.', '#c9d6ee'], [42, 'Gemini Nano checks on your own computer first, so what you do stays private.', '#c9d6ee']];
     const html = lines.map(([size, text, color], i) => `<p id="l${i}" style="font-size:${size}px;color:${color};margin:0 0 ${size * 0.55}px;opacity:0;transform:translateY(12px);transition:opacity .7s,transform .7s">${text}</p>`).join('');
     await page.setContent(`<html><body style="margin:0;height:100vh;display:flex;align-items:center;background:#15315f;font-family:'Segoe UI',system-ui,sans-serif;font-weight:600"><div style="padding:0 120px;max-width:1040px">${html}</div></body></html>`);
+    // Each line appears as its sentence starts in video/voice/intro.mp3 (0.0, 4.9 and 10.1 s), which plays 0.4 s in.
+    const at = [0.4, 1.2, 5.3, 10.5];
+    const t0 = Date.now();
     for (let i = 0; i < lines.length; i++) {
-      await page.waitForTimeout(i === 0 ? 300 : 3200);
+      await page.waitForTimeout(Math.max(0, at[i] * 1000 - (Date.now() - t0)));
       await page.evaluate((k) => { const el = document.getElementById(`l${k}`); el.style.opacity = '1'; el.style.transform = 'none'; }, i);
     }
-    await page.waitForTimeout(6000);
+    await page.waitForTimeout(6500);
   });
   await card('01-problem', [[56, 'Scams like this cost older Americans billions every year.'], [40, 'Tripwire steps in at the moment the money would leave.', '#c9d6ee']], 5500);
 
@@ -342,8 +345,11 @@ try {
     const rows = [['Tested on scams it had never seen', '', 34, '#c9d6ee'], ['28 / 28', 'scams caught, with Gemini Nano', 88, '#f3f6fc'], ['0', 'false alarms on 39 real websites', 88, '#f3f6fc'], ['3 / 28', 'caught by simple rules alone', 60, '#9fb3d9']];
     const html = rows.map(([big, small, size, color], i) => `<div id="r${i}" style="display:flex;align-items:baseline;gap:28px;margin:0 0 22px;opacity:0;transform:translateY(12px);transition:opacity .7s,transform .7s"><span style="font-size:${size}px;color:${color}">${big}</span><span style="font-size:36px;color:#c9d6ee">${small}</span></div>`).join('');
     await page.setContent(`<html><body style="margin:0;height:100vh;display:flex;align-items:center;background:#15315f;font-family:'Segoe UI',system-ui,sans-serif;font-weight:600"><div style="padding:0 120px">${html}</div></body></html>`);
+    // As the line says each number in video/voice/results.mp3 (0.0, 5.0, 6.6 and 10.3 s), which plays 0.4 s in.
+    const at = [0.4, 5.4, 7.0, 10.7];
+    const t0 = Date.now();
     for (let i = 0; i < rows.length; i++) {
-      await page.waitForTimeout(i === 0 ? 300 : 2600);
+      await page.waitForTimeout(Math.max(0, at[i] * 1000 - (Date.now() - t0)));
       await page.evaluate((k) => { const el = document.getElementById(`r${k}`); el.style.opacity = '1'; el.style.transform = 'none'; }, i);
     }
     await page.waitForTimeout(5000);
