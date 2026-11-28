@@ -11,13 +11,15 @@ export default defineConfig({
   modules: ['@wxt-dev/module-react'],
   // Inline (empty) PostCSS config so a stray config above this folder is never picked up.
   vite: () => ({ css: { postcss: { plugins: [] } } }),
-  manifest: {
+  // The Chrome Web Store assigns its own ID and refuses a `key`, so the store build leaves it out; that
+  // ID is added to the hosted App Check page's list (WXT_EXTENSION_IDS) once the store shows it.
+  manifest: ({ mode }) => ({
     name: 'Tripwire: a calm second look before you act',
     short_name: 'Tripwire',
     description:
       'Steps in at the exact moment you are about to fall for a scam. Checks pages privately on your own computer first.',
     minimum_chrome_version: '139',
-    key,
+    ...(mode === 'store' ? {} : { key }),
     permissions: ['storage', 'offscreen', 'downloads', 'activeTab', 'contextMenus'],
     action: {
       default_title: 'Tripwire',
@@ -28,5 +30,5 @@ export default defineConfig({
     },
     // The in-page banner registers Tripwire's bundled font on the host document.
     web_accessible_resources: [{ resources: ['fonts/*'], matches: ['http://*/*', 'https://*/*'] }],
-  },
+  }),
 });
