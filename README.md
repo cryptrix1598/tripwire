@@ -5,7 +5,7 @@
 **Tripwire steps in at the exact moment you're about to fall for a scam (on a page, in an email, or on the phone) and protects your privacy while doing it.**
 
 > **Judges start here (2 minutes):**
-> 1. Watch the [2:21 demo video](https://www.youtube.com/watch?v=hLdJ-G6cLs0), or open the practice pages at https://tripwire-buildhybridai.web.app/demo/ (nothing to install).
+> 1. Watch the [2:21 demo video](https://www.youtube.com/watch?v=nmMQLX8Uk5Q), or open the practice pages at https://tripwire-buildhybridai.web.app/demo/ (nothing to install).
 > 2. How it uses Firebase AI Logic: [src/inference/firebaseEngine.ts](src/inference/firebaseEngine.ts) (each step pinned on-device or in-cloud, `inferenceSource` checked), [src/inference/policy.ts](src/inference/policy.ts) (every routing decision as a table), [src/redaction/pipeline.ts](src/redaction/pipeline.ts) (Gemini Nano as the privacy gate).
 > 3. Results: the table just below; every number links to its results file in [eval-results/](eval-results).
 > 4. Install: unzip [release/tripwire-chrome.zip](release/tripwire-chrome.zip), then Load unpacked in `chrome://extensions` (Chrome 139+ on desktop).
