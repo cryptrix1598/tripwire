@@ -145,7 +145,7 @@ firebase, firebase-ai-logic, gemini, gemini-nano, chrome-prompt-api, firebase-ap
 
 | Order | File | Caption |
 | --- | --- | --- |
-| 1 | `store/framed-1.png` | Tripwire pauses a fake bank page before anything is typed. Checked by Gemini Nano on the computer: nothing was sent. |
+| 1 | `store/framed-1.png` | A fake "your account is in trouble" page asks for a card number and PIN: Tripwire pauses it, with its reasons. Checked by Gemini Nano on the computer; nothing was sent. |
 | 2 | `store/framed-2.png` | A new payee on the person's real bank: "Is someone on the phone telling you to move money?" and a five-minute hold. |
 | 3 | `store/framed-3.png` | Someone on the phone? Tap who they say they are and what they want; Gemini Nano answers "Hang up now." |
 | 4 | `store/framed-4.png` | The family page shows that Tripwire stepped in (the time, the kind of scam, whether they stopped), never the page or email. |
