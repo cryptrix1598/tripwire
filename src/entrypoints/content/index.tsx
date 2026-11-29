@@ -352,11 +352,62 @@ function startTopFrame(ctx: ContentScriptContext): void {
     return document.querySelector('input[type="password" i], input[autocomplete^="cc-" i], input[autocomplete="one-time-code" i]') !== null;
   }
 
-  async function assess(trigger: Trigger): Promise<AssessReply | null> {
+  async function assess(trigger: Trigger, quick = false): Promise<AssessReply | null> {
     const text = readVisibleText().slice(0, MAX_TEXT);
-    const reply = await send<AssessReply>({ target: 'background', type: 'assess', input: { text, hostname, trigger, language: uiLanguage, secretField: hasSecretField() }, page: pageKey() });
+    const reply = await send<AssessReply>({ target: 'background', type: 'assess', input: { text, hostname, trigger, language: uiLanguage, secretField: hasSecretField(), ...(quick ? { quick: true } : {}) }, page: pageKey() });
     return ctx.isValid ? reply : null;
   }
+
+  /** A link that downloads a program: a remote-access tool by name, or an installer file. */
+  function isDownloadLink(a: HTMLAnchorElement): boolean {
+    const text = `${a.textContent ?? ''} ${a.getAttribute('href') ?? ''} ${a.getAttribute('download') ?? ''}`;
+    return (
+      a.hasAttribute('download') ||
+      /\.(?:exe|msi|dmg|pkg|apk|bat|scr)(?:[?#]|$)/i.test(a.pathname) ||
+      /remote (?:support|access|desktop|control)|support tool|anydesk|teamviewer|ultraviewer|screenconnect|logmein|quick ?assist/i.test(text)
+    );
+  }
+
+  /**
+   * An action that cannot be undone (a call, a download): the built-in rules answer at once, and a page
+   * with clear signs is paused right away. Only if the rules are not sure is the model asked, while the
+   * action waits. Resolves true if the action may go ahead.
+   */
+  async function rulesThenModel(trigger: Trigger, what: 'call' | 'click'): Promise<boolean> {
+    const quick = await assess(trigger, true);
+    if (quick?.verdict.state === 'tripped' && !quick.acknowledged) {
+      await showNow({ kind: 'pause', verdict: quick.verdict });
+      return false;
+    }
+    const reply = await whileChecking(what, assess(trigger));
+    if (reply?.verdict.state === 'tripped' && !reply.acknowledged) {
+      await showNow({ kind: 'pause', verdict: reply.verdict });
+      return false;
+    }
+    return true;
+  }
+
+  // A download link is stopped on the page, before anything downloads (the browser's download pause
+  // stays as a second net). After "I'm sure, continue" it goes through.
+  const letThrough = new WeakSet<Element>();
+  ctx.addEventListener(
+    document,
+    'click',
+    (event) => {
+      const a = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null;
+      if (!a || !event.isTrusted || !isDownloadLink(a)) return;
+      if (letThrough.has(a)) return void letThrough.delete(a);
+      if (acknowledged || view.kind === 'pause') return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      void rulesThenModel('remote_download', 'click').then((go) => {
+        if (!go || !a.isConnected) return;
+        letThrough.add(a);
+        a.click();
+      });
+    },
+    { capture: true },
+  );
 
   /**
    * While a check of this page is still running, a click on a link or button waits for it. Gemini Nano
@@ -374,6 +425,7 @@ function startTopFrame(ctx: ContentScriptContext): void {
       if (!pageCheck || heldClick || !event.isTrusted) return;
       const target = event.target instanceof Element ? event.target.closest('a[href], button, input[type=submit], input[type=button], [role=button]') : null;
       if (!target || target.closest('tripwire-ui')) return;
+      if (target instanceof HTMLAnchorElement && (/^tel:/i.test(target.getAttribute('href') ?? '') || isDownloadLink(target))) return;
       event.preventDefault();
       event.stopImmediatePropagation();
       heldClick = true;
@@ -397,8 +449,19 @@ function startTopFrame(ctx: ContentScriptContext): void {
       settle();
       firstScanDone();
     };
+    // Gemini Nano can take 20 s or more on its first check after Chrome starts. If it has not answered
+    // in 5 s (a normal check takes about 3), the built-in rules speak first (a caution at most); the model's verdict then replaces it.
+    let answered = false;
+    const early = setTimeout(() => {
+      void assess('passive', true).then(async (q) => {
+        if (answered || !q || view.kind !== 'none' || dismissed) return;
+        if (q.verdict.state !== 'safe') await showNow({ kind: 'banner', verdict: q.verdict });
+      });
+    }, 5000);
     try {
       const reply = await assess('passive').finally(() => {
+        answered = true;
+        clearTimeout(early);
         scansInFlight -= 1;
       });
       if (!reply) return;
@@ -568,10 +631,10 @@ function startTopFrame(ctx: ContentScriptContext): void {
         // Hold the call until the page AS IT IS NOW has been checked, so the dialer cannot open first
         // (a page may have changed since it was last read).
         event.preventDefault();
+        event.stopImmediatePropagation();
         const href = link.href;
-        void whileChecking('call', assess('phone_call')).then((reply) => {
-          if (reply?.verdict.state === 'tripped' && !reply.acknowledged) show({ kind: 'pause', verdict: reply.verdict });
-          else location.href = href;
+        void rulesThenModel('phone_call', 'call').then((go) => {
+          if (go) location.href = href;
         });
       } catch {
         /* ignore */

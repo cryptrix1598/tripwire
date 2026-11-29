@@ -147,6 +147,10 @@ async function handleAssess(msg: Extract<ToBackground, { type: 'assess' }>, tabI
   }
 
   const input = settings.explainInBrowserLanguage ? msg.input : { ...msg.input, language: undefined };
+  if (input.quick) {
+    // The rules only, at once, without waiting behind a model check that is still running.
+    return { verdict: await assess(input, { engine: noModelEngine, config }), acknowledged: false };
+  }
   // A check that reaches a model takes a few seconds. Say so quietly on the toolbar icon (never on
   // the page), so a pause that arrives a moment later does not come out of nowhere.
   const showBusy = tabId !== undefined ? setTimeout(() => void markChecking(tabId, true), 400) : undefined;

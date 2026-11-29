@@ -91,6 +91,8 @@ export interface AssessInput {
   nothingAskedYet?: boolean;
   /** The page has a box for a password, a card number or a one-time code (read from the page's fields, never their values). */
   secretField?: boolean;
+  /** The built-in rules only, answered at once, while a model check of the same page is still running. */
+  quick?: boolean;
 }
 
 export interface RouterDeps {
@@ -428,6 +430,7 @@ export async function assess(input: AssessInput, deps: RouterDeps): Promise<Verd
     neverSafe: input.neverSafe === true,
   });
   if (atGate === 'gate') return finish({ step: 'gate', score: 0, scamType: 'none', redFlags: [], explanation: '', confidence: 1, route: 'not_checked' });
+  if (input.quick) return rulesVerdict(false);
   if (atGate === 'nothing_asked') return finish({ step: 'nothing_asked', score: 0, scamType: 'none', redFlags: [], explanation: '', confidence: 1, route: 'not_checked' });
 
   let status: OnDeviceStatus;

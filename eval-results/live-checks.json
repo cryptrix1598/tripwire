@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-11-29T02:00:57.531Z",
+  "ranAt": "2026-11-29T02:16:23.353Z",
   "where": "live Firebase project, Chromium with the extension loaded",
   "steps": [
     {
@@ -10,7 +10,7 @@
     {
       "state": "pass",
       "name": "one hybrid call through Firebase AI Logic",
-      "note": "{ \"text\": \"Ready\", \"source\": \"in_cloud\" }"
+      "note": "{ \"text\": \"ready\", \"source\": \"in_cloud\" }"
     },
     {
       "state": "pass",
@@ -35,7 +35,7 @@
     {
       "state": "pass",
       "name": "stopping a scam sends an alert that appears on the family page",
-      "note": "Today 9:00 PM Fake bank message A message posing as a bank asked for account or card details. Opened a suspicious page They stopped No action needed, though they may appreciate hearing from you."
+      "note": "Today 9:16 PM Fake bank message A message posing as a bank asked for account or card details. Opened a suspicious page They stopped No action needed, though they may appreciate hearing from you."
     },
     {
       "state": "pass",

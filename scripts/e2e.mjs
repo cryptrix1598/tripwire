@@ -107,6 +107,8 @@ try {
   await step('fake bank message: flagged on reading, with reasons and a route badge', async () => {
     await page.goto(`${DEMO}/bank.html`);
     await expectVisible(ui(page, '.tw-banner, .tw-overlay'), 30_000);
+    // A slow check shows the rules' caution first; wait for the final verdict before reading it.
+    await ui(page, '.tw-overlay').waitFor({ timeout: 12_000 }).catch(() => undefined);
     if ((await ui(page, '.tw-overlay').count()) > 0) {
       // With a live model the page is confidently a scam, so Tripwire pauses on reading.
       await ui(page).getByRole('button', { name: 'Why did Tripwire stop me?' }).click();

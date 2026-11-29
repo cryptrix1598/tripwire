@@ -1,5 +1,5 @@
 /** How long each model call may take. Shared by the router and the content script. */
-export const DEFAULT_TIMEOUTS = { onDeviceMs: 15_000, cloudMs: 20_000 };
+export const DEFAULT_TIMEOUTS = { onDeviceMs: 8_000, cloudMs: 20_000 };
 
 /**
  * The longest a single check can take with the default timeouts: on-device triage, on-device
