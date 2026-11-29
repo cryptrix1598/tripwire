@@ -141,6 +141,38 @@ The form takes bare links only; what each one is for is in the **Try it** paragr
 - https://github.com/cryptrix1598/tripwire
 - https://chromewebstore.google.com/detail/kogkolidoemfofpfppmifbmogipahagn
 
+## The other form questions
+
+**Organization name (if applicable):** leave blank (entered as an individual).
+
+**What date did you start this project? (MM-DD-YY):** 11-13-26
+
+> Check before you submit: the first commit is 14 Nov 2026 and these docs say work began 13 Nov. If any Tripwire code, design or prototype was made before 11 Nov 2026, change this date, choose "Existing" below and say what existed.
+
+**Is your project new, or did it exist before Nov 11, 2026:** New. This project did not exist before Nov 11, 2026.
+
+**Which Platform(s) did you use to build your project?:** Web (Chrome) only. The Android app has not run on a real phone, so it is not entered as a platform.
+
+**Explain how your project meets the main technology requirement:**
+
+Tripwire uses Firebase AI Logic (the `firebase/ai` Web SDK) for hybrid inference, with each call pinned to one side. Gemini Nano runs on the device through `InferenceMode.ONLY_ON_DEVICE`: it scores the page, and when it is unsure it removes names, numbers and addresses from the text. Only that redacted text goes to Gemini in the cloud through `InferenceMode.ONLY_IN_CLOUD`. Every on-device answer is checked with `response.inferenceSource`, and a local call answered by the cloud is thrown away. App Check (reCAPTCHA Enterprise) is enforced on AI Logic and Firestore. On our test corpus this sent about 84% fewer bytes to the cloud than a cloud-only design, with the same detection. Code: https://github.com/cryptrix1598/tripwire/blob/main/src/inference/firebaseEngine.ts and https://github.com/cryptrix1598/tripwire/blob/main/src/inference/policy.ts
+
+**Provide a URL to a working demo, hosted application or test build of your project:** https://tripwire-buildhybridai.web.app/demo/
+
+**Testing instructions or credentials the judges need to test your project, if any:**
+
+No account or password is needed.
+
+1. Quickest, nothing to install: open https://tripwire-buildhybridai.web.app/demo/ and follow the four-step tour.
+2. The full extension: download https://github.com/cryptrix1598/tripwire/raw/main/release/tripwire-chrome.zip and unzip it. In Chrome 139 or later on a desktop, open `chrome://extensions`, turn on Developer mode, click "Load unpacked" and choose the unzipped folder. (Once the Chrome Web Store listing is live, install from https://chromewebstore.google.com/detail/kogkolidoemfofpfppmifbmogipahagn instead.)
+3. Open the practice pages at https://tripwire-buildhybridai.web.app/demo/ and try the fake bank, gift card, tech support, crypto and bank transfer pages. Every page is invented; nothing real is charged or downloaded.
+4. Gemini Nano runs on the device if your computer supports it. The first check after Chrome starts can take 20 to 30 seconds while Nano loads; Tripwire holds the click until it answers. Without Nano, Tripwire uses the redacted cloud path, and the pause says which path it took.
+5. Optional, the family page: Tripwire's settings show an eight-digit code. Enter it at https://tripwire-buildhybridai.web.app, then tap "Yes, allow" on the computer.
+
+**Provide a URL to your open-source license within your code repository:** https://github.com/cryptrix1598/tripwire/blob/main/LICENSE (Apache-2.0; also shown in the repository's About section).
+
+**The three eligibility checkboxes** (age of majority, eligible jurisdiction, not an employee or agent of the sponsor or administrator): tick each one only if it is true for you.
+
 ## Image gallery
 
 **Thumbnail:** `video/thumbnail.png` goes in the thumbnail field only. Do not add it to the gallery too; it would repeat.
