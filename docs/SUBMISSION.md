@@ -143,6 +143,8 @@ The form takes bare links only; what each one is for is in the **Try it** paragr
 
 ## The other form questions
 
+Paste these answers as plain text: Devpost documents Markdown only for the project story, so these have no Markdown in them. The bold labels are the questions; do not paste them.
+
 **Organization name (if applicable):** leave blank (entered as an individual).
 
 **What date did you start this project? (MM-DD-YY):** 11-13-26
@@ -154,7 +156,7 @@ The form takes bare links only; what each one is for is in the **Try it** paragr
 
 **Explain how your project meets the main technology requirement:**
 
-Tripwire uses Firebase AI Logic (the `firebase/ai` Web SDK) for hybrid inference, with each call pinned to one side. Gemini Nano runs on the device through `InferenceMode.ONLY_ON_DEVICE`: it scores the page, and when it is unsure it removes names, numbers and addresses from the text. Only that redacted text goes to Gemini in the cloud through `InferenceMode.ONLY_IN_CLOUD`. Every on-device answer is checked with `response.inferenceSource`, and a local call answered by the cloud is thrown away. App Check (reCAPTCHA Enterprise) is enforced on AI Logic and Firestore. On our test corpus this sent about 84% fewer bytes to the cloud than a cloud-only design, with the same detection. Code: https://github.com/cryptrix1598/tripwire/blob/main/src/inference/firebaseEngine.ts and https://github.com/cryptrix1598/tripwire/blob/main/src/inference/policy.ts
+Tripwire uses Firebase AI Logic (the firebase/ai Web SDK) for hybrid inference, with each call pinned to one side. Gemini Nano runs on the device through InferenceMode.ONLY_ON_DEVICE: it scores the page, and when it is unsure it removes names, numbers and addresses from the text. Only that redacted text goes to Gemini in the cloud through InferenceMode.ONLY_IN_CLOUD. Every on-device answer is checked with response.inferenceSource, and a local call answered by the cloud is thrown away. App Check (reCAPTCHA Enterprise) is enforced on AI Logic and Firestore. On our test corpus this sent about 84% fewer bytes to the cloud than a cloud-only design, with the same detection. Code: https://github.com/cryptrix1598/tripwire/blob/main/src/inference/firebaseEngine.ts and https://github.com/cryptrix1598/tripwire/blob/main/src/inference/policy.ts
 
 **Provide a URL to a working demo, hosted application or test build of your project:** https://tripwire-buildhybridai.web.app/demo/
 
@@ -163,7 +165,7 @@ Tripwire uses Firebase AI Logic (the `firebase/ai` Web SDK) for hybrid inference
 No account or password is needed.
 
 1. Quickest, nothing to install: open https://tripwire-buildhybridai.web.app/demo/ and follow the four-step tour.
-2. The full extension: download https://github.com/cryptrix1598/tripwire/raw/main/release/tripwire-chrome.zip and unzip it. In Chrome 139 or later on a desktop, open `chrome://extensions`, turn on Developer mode, click "Load unpacked" and choose the unzipped folder. (Once the Chrome Web Store listing is live, install from https://chromewebstore.google.com/detail/kogkolidoemfofpfppmifbmogipahagn instead.)
+2. The full extension: download https://github.com/cryptrix1598/tripwire/raw/main/release/tripwire-chrome.zip and unzip it. In Chrome 139 or later on a desktop, open chrome://extensions, turn on Developer mode, click "Load unpacked" and choose the unzipped folder. (Once the Chrome Web Store listing is live, install from https://chromewebstore.google.com/detail/kogkolidoemfofpfppmifbmogipahagn instead.)
 3. Open the practice pages at https://tripwire-buildhybridai.web.app/demo/ and try the fake bank, gift card, tech support, crypto and bank transfer pages. Every page is invented; nothing real is charged or downloaded.
 4. Gemini Nano runs on the device if your computer supports it. The first check after Chrome starts can take 20 to 30 seconds while Nano loads: Tripwire holds a click for up to 10 seconds, and its built-in rules show a caution after 5 if the page looks wrong. Without Nano, Tripwire uses the redacted cloud path, and the pause says which path it took.
 5. Optional, the family page: Tripwire's settings show an eight-digit code. Enter it at https://tripwire-buildhybridai.web.app, then tap "Yes, allow" on the computer.
