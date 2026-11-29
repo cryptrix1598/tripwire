@@ -166,7 +166,7 @@ No account or password is needed.
 1. Quickest, nothing to install: open https://tripwire-buildhybridai.web.app/demo/ and follow the four-step tour.
 2. The full extension: download https://github.com/cryptrix1598/tripwire/raw/main/release/tripwire-chrome.zip and unzip it. In Chrome 139 or later on a desktop, open `chrome://extensions`, turn on Developer mode, click "Load unpacked" and choose the unzipped folder. (Once the Chrome Web Store listing is live, install from https://chromewebstore.google.com/detail/kogkolidoemfofpfppmifbmogipahagn instead.)
 3. Open the practice pages at https://tripwire-buildhybridai.web.app/demo/ and try the fake bank, gift card, tech support, crypto and bank transfer pages. Every page is invented; nothing real is charged or downloaded.
-4. Gemini Nano runs on the device if your computer supports it. The first check after Chrome starts can take 20 to 30 seconds while Nano loads; Tripwire holds the click until it answers. Without Nano, Tripwire uses the redacted cloud path, and the pause says which path it took.
+4. Gemini Nano runs on the device if your computer supports it. The first check after Chrome starts can take 20 to 30 seconds while Nano loads: Tripwire holds a click for up to 10 seconds, and its built-in rules show a caution after 5 if the page looks wrong. Without Nano, Tripwire uses the redacted cloud path, and the pause says which path it took.
 5. Optional, the family page: Tripwire's settings show an eight-digit code. Enter it at https://tripwire-buildhybridai.web.app, then tap "Yes, allow" on the computer.
 
 **Provide a URL to your open-source license within your code repository:** https://github.com/cryptrix1598/tripwire/blob/main/LICENSE (Apache-2.0; also shown in the repository's About section).
