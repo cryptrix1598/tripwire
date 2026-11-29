@@ -48,7 +48,7 @@ const WALLET_FIELD = /wallet|bitcoin|\bbtc\b|\beth(?:ereum)?\b|\busdt\b|crypto|r
 
 type View =
   | { kind: 'none' }
-  | { kind: 'checking'; what: 'call' | 'card' | 'code' }
+  | { kind: 'checking'; what: 'call' | 'card' | 'code' | 'click' }
   | { kind: 'banner'; verdict: Verdict }
   | { kind: 'pause'; verdict: Verdict };
 
@@ -158,7 +158,7 @@ function startTopFrame(ctx: ContentScriptContext): void {
     if (v.kind === 'checking') {
       return (
         <div className="tw tw-checking" role="status">
-          {v.what === 'call' ? BANNER.checkingCall : v.what === 'card' ? BANNER.checkingCard : BANNER.checkingCode}
+          {v.what === 'call' ? BANNER.checkingCall : v.what === 'card' ? BANNER.checkingCard : v.what === 'click' ? BANNER.checkingClick : BANNER.checkingCode}
         </div>
       );
     }
@@ -219,6 +219,14 @@ function startTopFrame(ctx: ContentScriptContext): void {
       document.documentElement.style.overflow = previous;
       unlock = null;
     };
+  }
+
+  /** Like show(), but resolves once the view is on screen. */
+  async function showNow(next: View): Promise<void> {
+    const ui = await ensureUi();
+    if (next.kind === 'pause') lockPage(ui.shadowHost);
+    else unlock?.();
+    setView(next);
   }
 
   function show(next: View): void {
@@ -284,7 +292,7 @@ function startTopFrame(ctx: ContentScriptContext): void {
    * While a held action waits for its check, say so. A check can take several seconds, and a
    * click that seems to do nothing looks broken. Shown only if the wait is long enough to notice.
    */
-  function whileChecking<T>(what: 'call' | 'card' | 'code', job: Promise<T>): Promise<T> {
+  function whileChecking<T>(what: 'call' | 'card' | 'code' | 'click', job: Promise<T>): Promise<T> {
     let done = false;
     const timer = setTimeout(() => {
       void ensureUi()
@@ -350,19 +358,60 @@ function startTopFrame(ctx: ContentScriptContext): void {
     return ctx.isValid ? reply : null;
   }
 
+  /**
+   * While a check of this page is still running, a click on a link or button waits for it. Gemini Nano
+   * takes a few seconds on a page with warning signs, and a person being rushed can click within them.
+   * A scam gets the pause and the click never happens; anything else goes ahead on its own. On an
+   * ordinary page the check answers in a fraction of a second, so nobody notices.
+   */
+  let pageCheck: Promise<unknown> | null = null;
+  let firstScanDone: () => void = () => undefined;
+  let heldClick = false;
+  ctx.addEventListener(
+    document,
+    'click',
+    (event) => {
+      if (!pageCheck || heldClick || !event.isTrusted) return;
+      const target = event.target instanceof Element ? event.target.closest('a[href], button, input[type=submit], input[type=button], [role=button]') : null;
+      if (!target || target.closest('tripwire-ui')) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      heldClick = true;
+      void whileChecking('click', pageCheck).finally(() => {
+        heldClick = false;
+        // Only a page that was not paused gets the click back.
+        if (view.kind !== 'pause' && target.isConnected) (target as HTMLElement).click();
+      });
+    },
+    { capture: true },
+  );
+
   async function onPageText(): Promise<void> {
     scansInFlight += 1;
-    const reply = await assess('passive').finally(() => {
-      scansInFlight -= 1;
-    });
-    if (!reply) return;
-    last = reply.verdict;
-    acknowledged = reply.acknowledged;
-    if (view.kind === 'pause') return;
-    const v = reply.verdict;
-    if (v.state === 'tripped' && !acknowledged) show({ kind: 'pause', verdict: v });
-    else if (v.state !== 'safe' && !dismissed) show({ kind: 'banner', verdict: v });
-    else hide();
+    let settle: () => void = () => undefined;
+    const check = new Promise<void>((done) => (settle = done));
+    pageCheck = check;
+    // A held click is let go only once the verdict is on screen, so a pause always wins the race.
+    const release = () => {
+      if (pageCheck === check) pageCheck = null;
+      settle();
+      firstScanDone();
+    };
+    try {
+      const reply = await assess('passive').finally(() => {
+        scansInFlight -= 1;
+      });
+      if (!reply) return;
+      last = reply.verdict;
+      acknowledged = reply.acknowledged;
+      if (view.kind === 'pause') return;
+      const v = reply.verdict;
+      if (v.state === 'tripped' && !acknowledged) await showNow({ kind: 'pause', verdict: v });
+      else if (v.state !== 'safe' && !dismissed) await showNow({ kind: 'banner', verdict: v });
+      else hide();
+    } finally {
+      release();
+    }
   }
 
   /** The person is about to act. If the page already looked wrong, pause now; otherwise ask. */
@@ -564,6 +613,21 @@ function startTopFrame(ctx: ContentScriptContext): void {
     unlock?.();
   });
 
+  // The first check starts a moment after the page loads. Until it has answered, a click waits too:
+  // if no check has started after 1.5 s (a page with too little text), or after 10 s at most, clicks go free.
+  let firstDone: () => void = () => undefined;
+  pageCheck = new Promise<void>((done) => {
+    firstDone = () => {
+      done();
+      if (pageCheck === firstCheck) pageCheck = null;
+    };
+  });
+  const firstCheck = pageCheck;
+  setTimeout(() => {
+    if (scansInFlight === 0) firstDone();
+  }, 1500);
+  setTimeout(() => firstDone(), 10_000);
+  firstScanDone = () => firstDone();
   scheduler.request();
 }
 

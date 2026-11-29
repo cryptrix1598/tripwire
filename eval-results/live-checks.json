@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-11-28T20:54:17.551Z",
+  "ranAt": "2026-11-29T02:00:57.531Z",
   "where": "live Firebase project, Chromium with the extension loaded",
   "steps": [
     {
@@ -10,17 +10,12 @@
     {
       "state": "pass",
       "name": "one hybrid call through Firebase AI Logic",
-      "note": "{ \"text\": \"ready\", \"source\": \"in_cloud\" }"
+      "note": "{ \"text\": \"Ready\", \"source\": \"in_cloud\" }"
     },
     {
       "state": "pass",
       "name": "explanations in the browser language (Spanish, cloud path)",
-      "note": "cloud_fallback: Crea una falsa urgencia con un plazo límite muy corto."
-    },
-    {
-      "state": "pass",
-      "name": "corpus: 50 samples through the live router",
-      "note": "scams flagged 25/25 (25 paused), false alarms 0/25\n        routes {\"cloud_fallback\":38,\"not_checked\":12}, bytes to cloud 23330\n        no wrong rows"
+      "note": "cloud_fallback: Amenaza con cerrar su cuenta hoy mismo."
     },
     {
       "state": "pass",
@@ -40,7 +35,7 @@
     {
       "state": "pass",
       "name": "stopping a scam sends an alert that appears on the family page",
-      "note": "Today 3:54 PM Fake bank message A message posing as a bank asked for account or card details. Opened a suspicious page They stopped No action needed, though they may appreciate hearing from you."
+      "note": "Today 9:00 PM Fake bank message A message posing as a bank asked for account or card details. Opened a suspicious page They stopped No action needed, though they may appreciate hearing from you."
     },
     {
       "state": "pass",

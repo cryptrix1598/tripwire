@@ -85,6 +85,7 @@ export const BANNER = {
   checkingCall: 'One moment. Tripwire is checking this page before the call starts.',
   checkingCard: 'One moment. Tripwire is checking this page before you type a card number.',
   checkingCode: 'One moment. Tripwire is checking this page before you type a code or an address.',
+  checkingClick: 'One moment. Tripwire is checking this page before that click goes through.',
 } as const;
 
 /* ------------------------------------------------------------------ */

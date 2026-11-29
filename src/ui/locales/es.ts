@@ -56,6 +56,7 @@ export const ES: LocaleBundle = {
     failSafeSub: 'Para estar seguro, trate como sospechoso cualquier cosa que le pida.',
     checkingCall: 'Un momento. Tripwire está revisando esta página antes de iniciar la llamada.',
     checkingCard: 'Un momento. Tripwire está revisando esta página antes de que escriba un número de tarjeta.',
+    checkingClick: 'Un momento. Tripwire está revisando esta página antes de que ese clic siga adelante.',
     checkingCode: 'Un momento. Tripwire está revisando esta página antes de que escriba un código o una dirección.',
   },
   TRIP_LEAD: {
