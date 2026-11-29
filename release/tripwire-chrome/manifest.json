@@ -1,0 +1,71 @@
+{
+  "manifest_version": 3,
+  "name": "Tripwire: a calm second look before you act",
+  "description": "Steps in at the exact moment you are about to fall for a scam. Checks pages privately on your own computer first.",
+  "version": "0.1.0",
+  "short_name": "Tripwire",
+  "icons": {
+    "16": "icon/16.png",
+    "32": "icon/32.png",
+    "48": "icon/48.png",
+    "128": "icon/128.png"
+  },
+  "minimum_chrome_version": "139",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArETeJWfXukQol8Jnp4kB7/ymC30edAhfnr2N0+q791MUPu8qPd1gleTL4YJAUdIejqEhfvTRbMvRwkyndvGWiFk+hoA3bfilaGXjcSzJ+zk/JYVSKRPToaYQ5VAnUstVClHo96D+XMKDK0i7xucIrHk9LflCikUwamUoqwEuc90W7Wd4OjZ9cWIAhLnQoXMaUISqiV4WOKkKyt4T+uMKS3Ph3PRtPx08HHMT7YK+YoER5j50FD39+upUI4iQvzus3z5XwZySqoC/WlCgLQ6nKqq2Q+ibpRe7mmfSvyb3HDX1pM8euP6WDu9YJOsMuEctr8g/x8eDltSxiv7NzdncEwIDAQAB",
+  "permissions": [
+    "storage",
+    "offscreen",
+    "downloads",
+    "activeTab",
+    "contextMenus"
+  ],
+  "action": {
+    "default_title": "Tripwire",
+    "default_popup": "popup.html"
+  },
+  "commands": {
+    "check-a-call": {
+      "suggested_key": {
+        "default": "Alt+Shift+K"
+      },
+      "description": "Someone is on the phone with me: check the call"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "fonts/*"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ]
+    },
+    {
+      "resources": [
+        "content-scripts/content.css"
+      ],
+      "use_dynamic_url": true,
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle",
+      "js": [
+        "content-scripts/content.js"
+      ]
+    }
+  ]
+}

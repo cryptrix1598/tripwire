@@ -1,6 +1,6 @@
 {
   "name": "tripwire",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Tripwire steps in at the exact moment you're about to fall for a scam, and protects your privacy while doing it.",
   "license": "Apache-2.0",
