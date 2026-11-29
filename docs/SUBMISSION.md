@@ -46,8 +46,6 @@ Fraud losses reported by older adults in the US rose from about $600 million in 
 
 Tripwire is a Chrome extension with three states.
 
-**Chrome Web Store:** https://chromewebstore.google.com/detail/kogkolidoemfofpfppmifbmogipahagn (in Google's review at submission time; until it is live, install the zip from the repo).
-
 - **Safe:** nothing is shown. No badge, no banner.
 - **Caution:** a deep-blue warning band with one plain sentence and a "Why?" button.
 - **Tripped:** a full-page pause that asks one question: *did someone call, text, or email you and ask you to do this?* "Stop and stay safe" is the large button; "I'm sure, continue" is a quiet link.
@@ -137,6 +135,7 @@ firebase, firebase-ai-logic, gemini, gemini-nano, chrome-prompt-api, firebase-ap
 
 - https://tripwire-buildhybridai.web.app/demo/ (practice pages, no install needed)
 - https://github.com/cryptrix1598/tripwire (code, README, results, install zip)
+- https://chromewebstore.google.com/detail/kogkolidoemfofpfppmifbmogipahagn (Chrome Web Store; in Google's review at submission time, until then install the zip from the repo)
 
 ---
 
