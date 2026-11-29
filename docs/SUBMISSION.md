@@ -40,8 +40,6 @@ Tripwire steps in at the exact moment you're about to fall for a scam (on a page
 
 Scams aimed at older adults do not work by being read. They work when someone acts: types a card number, buys gift cards, installs a "support" tool, or calls the number on the screen, usually with a stranger rushing them. Existing protection either blocks known bad sites (and misses the email that arrived this morning) or reads everything you do in the cloud. We wanted something that waits for the moment that matters, and that an older person could trust with their inbox.
 
-## The problem, in the FTC's numbers
-
 Fraud losses reported by older adults in the US rose from about $600 million in 2020 to about $3 billion in 2025. Reports from older adults who lost $10,000 or more to business or government imposters rose more than fourfold between 2020 and 2024, and older adults were more than twice as likely as younger adults to report a loss that size. The pattern the FTC describes is a false alarm followed by pressure to move money "to protect it". (Sources: FTC consumer alert of 4 November 2026 and FTC Data Spotlight of August 2025; links in the README.)
 
 ## What it does
@@ -68,7 +66,9 @@ It trips on actions: a card number field (checked locally), a gift-card code fie
 
 **Family Guardian** is optional, and a guessed code is useless: nothing is shared until the person taps "Yes, allow" on their own computer. The person shows an eight-digit code, a relative types it on the family page, and from then on sees that Tripwire stepped in: the time, the kind of scam, the action, and whether they stopped. Never the page, the email, or anything typed.
 
-## How we used Firebase AI Logic
+## How we built it
+
+### How we used Firebase AI Logic
 
 The on-device model is not a cheaper copy of the cloud model. It is a **privacy gate in front of it**.
 
@@ -88,11 +88,11 @@ Other Firebase pieces:
 
 Chrome's Prompt API is not available in service workers, so inference runs in an offscreen document.
 
-## How we built it
+### The rest of the stack
 
 TypeScript (strict), Manifest V3 with WXT, React, Shadow DOM for the in-page UI, the Firebase JS SDK (`firebase/ai`, App Check, Auth, Firestore, Remote Config), zod for validating model output. One file makes every AI call; one file holds every word of copy; one stylesheet holds the design tokens shared by the extension and the family page.
 
-## Results
+## Accomplishments that we're proud of
 
 | Test (results files in `eval-results/`) | Scams caught | False alarms |
 | --- | --- | --- |
@@ -110,7 +110,7 @@ TypeScript (strict), Manifest V3 with WXT, React, Shadow DOM for the in-page UI,
 
 **Engineering:** 295 unit tests (plus 38 for the Android app), 42 security-rules tests, a 16-step browser run with 0 accessibility problems, 14 hostile-page tests, live checks against the real Firebase project; every screen in English, Spanish and French.
 
-## Challenges
+## Challenges we ran into
 
 - **Our own test set flattered us.** A held-out run caught only 6 of 10 new scams: the keyword gate, tuned on our corpus, never showed four of them to a model. Long real pages took 51 seconds because the on-device model was given whole pages. We rebuilt the gate around the shape of a request (an ask for money or credentials, plus pressure, secrecy or a number to call), gave the models a short excerpt, and changed on-device redaction so the model lists personal details and code does the replacing. A second, fresh round of scams was then caught 6 of 6.
 - **An article about a scam is not a scam.** One run paused the Wikipedia page on tech support scams. Pages that keep saying "scam" and "victim" now need the cloud model to agree before anything is shown.
@@ -123,9 +123,18 @@ TypeScript (strict), Manifest V3 with WXT, React, Shadow DOM for the in-page UI,
 
 Test on data you did not write for. And hybrid inference is most interesting when the two halves do different jobs. Here the small model protects privacy and handles the easy cases; the large model handles the hard ones and never sees a name or a card number.
 
-## What's next
+## What's next for Tripwire
 
 Getting through Chrome Web Store review (submitted), so a family can install Tripwire for a parent in one click. Running the Android app on real phones (its "Is this a scam?" check for texts and calls, and the family viewer), push alerts, more languages than English, Spanish and French, and testing with older users and their families.
+
+## Built with
+
+firebase, firebase-ai-logic, gemini, gemini-nano, chrome-prompt-api, firebase-app-check, recaptcha-enterprise, firestore, firebase-auth, firebase-remote-config, firebase-hosting, chrome-extension, manifest-v3, typescript, react, wxt, vite, zod, vitest, playwright, axe-core, kotlin, android
+
+## "Try it out" links
+
+- https://tripwire-buildhybridai.web.app/demo/ (practice pages, no install needed)
+- https://github.com/cryptrix1598/tripwire (code, README, results, install zip)
 
 ---
 
