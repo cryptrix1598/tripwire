@@ -96,7 +96,7 @@ TypeScript (strict), Manifest V3 with WXT, React, Shadow DOM for the in-page UI,
 
 ## Accomplishments that we're proud of
 
-| Test (results files in `eval-results/`) | Scams caught | False alarms |
+| Test (results files in [eval-results/](https://github.com/cryptrix1598/tripwire/tree/main/eval-results)) | Scams caught | False alarms |
 | --- | --- | --- |
 | Held-out set, Gemini Nano first, final code | 28 / 28 | 0 / 39 (27 real websites, 12 everyday messages) |
 | Same set, no Gemini Nano (cloud only) | 27 / 28 | 1 / 39 (a caution from the rules after a quota failure) |
