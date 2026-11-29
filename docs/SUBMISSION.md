@@ -66,6 +66,8 @@ It trips on actions: a card number field (checked locally), a gift-card code fie
 
 **Family Guardian** is optional, and a guessed code is useless: nothing is shared until the person taps "Yes, allow" on their own computer. The person shows an eight-digit code, a relative types it on the family page, and from then on sees that Tripwire stepped in: the time, the kind of scam, the action, and whether they stopped. Never the page, the email, or anything typed.
 
+**Try it:** the practice pages at https://tripwire-buildhybridai.web.app/demo/ need no install. The code, results and install zip are at https://github.com/cryptrix1598/tripwire. The Chrome Web Store listing (https://chromewebstore.google.com/detail/kogkolidoemfofpfppmifbmogipahagn) was in Google's review at submission time; until it is live, install the zip with Load unpacked.
+
 ## How we built it
 
 ### How we used Firebase AI Logic
@@ -133,9 +135,11 @@ firebase, firebase-ai-logic, gemini, gemini-nano, chrome-prompt-api, firebase-ap
 
 ## "Try it out" links
 
-- https://tripwire-buildhybridai.web.app/demo/ (practice pages, no install needed)
-- https://github.com/cryptrix1598/tripwire (code, README, results, install zip)
-- https://chromewebstore.google.com/detail/kogkolidoemfofpfppmifbmogipahagn (Chrome Web Store; in Google's review at submission time, until then install the zip from the repo)
+The form takes bare links only; what each one is for is in the **Try it** paragraph at the end of "What it does".
+
+- https://tripwire-buildhybridai.web.app/demo/
+- https://github.com/cryptrix1598/tripwire
+- https://chromewebstore.google.com/detail/kogkolidoemfofpfppmifbmogipahagn
 
 ## Image gallery
 
