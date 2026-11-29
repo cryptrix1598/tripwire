@@ -137,6 +137,16 @@ firebase, firebase-ai-logic, gemini, gemini-nano, chrome-prompt-api, firebase-ap
 - https://github.com/cryptrix1598/tripwire (code, README, results, install zip)
 - https://chromewebstore.google.com/detail/kogkolidoemfofpfppmifbmogipahagn (Chrome Web Store; in Google's review at submission time, until then install the zip from the repo)
 
+## Image gallery
+
+Thumbnail: `video/thumbnail.png`. Gallery, in this order (1280x800 PNGs, all under 5 MB; Devpost prefers 3:2, so it may trim the edges slightly):
+
+1. `store/framed-1.png`: Pauses you before a scam takes your money
+2. `store/framed-2.png`: New payee on your bank? Five minutes to think
+3. `store/framed-3.png`: Someone on the phone? Tap what they want
+4. `store/framed-4.png`: Family can help, without seeing what you do
+5. `store/framed-5.png`: Plain words, large text, one clear button
+
 ---
 
 ## Demo video (2:21) and voice-over
