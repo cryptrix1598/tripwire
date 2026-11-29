@@ -147,7 +147,6 @@ The form takes bare links only; what each one is for is in the **Try it** paragr
 
 **What date did you start this project? (MM-DD-YY):** 11-13-26
 
-> Check before you submit: the first commit is 14 Nov 2026 and these docs say work began 13 Nov. If any Tripwire code, design or prototype was made before 11 Nov 2026, change this date, choose "Existing" below and say what existed.
 
 **Is your project new, or did it exist before Nov 11, 2026:** New. This project did not exist before Nov 11, 2026.
 
