@@ -139,13 +139,17 @@ firebase, firebase-ai-logic, gemini, gemini-nano, chrome-prompt-api, firebase-ap
 
 ## Image gallery
 
-Thumbnail: `video/thumbnail.png`. Gallery, in this order (1280x800 PNGs, all under 5 MB; Devpost prefers 3:2, so it may trim the edges slightly):
+**Thumbnail:** `video/thumbnail.png` goes in the thumbnail field only. Do not add it to the gallery too; it would repeat.
 
-1. `store/framed-1.png`: Pauses you before a scam takes your money
-2. `store/framed-2.png`: New payee on your bank? Five minutes to think
-3. `store/framed-3.png`: Someone on the phone? Tap what they want
-4. `store/framed-4.png`: Family can help, without seeing what you do
-5. `store/framed-5.png`: Plain words, large text, one clear button
+**Gallery:** upload these five in this order, each with its caption (1280x800 PNGs, all under 250 KB):
+
+| Order | File | Caption |
+| --- | --- | --- |
+| 1 | `store/framed-1.png` | Tripwire pauses a fake bank page before anything is typed. Checked by Gemini Nano on the computer: nothing was sent. |
+| 2 | `store/framed-2.png` | A new payee on the person's real bank: "Is someone on the phone telling you to move money?" and a five-minute hold. |
+| 3 | `store/framed-3.png` | Someone on the phone? Tap who they say they are and what they want; Gemini Nano answers "Hang up now." |
+| 4 | `store/framed-4.png` | The family page shows that Tripwire stepped in (the time, the kind of scam, whether they stopped), never the page or email. |
+| 5 | `store/framed-5.png` | Settings in plain words with large text: a three-step warning level and trusted sites. English, Spanish and French. |
 
 ---
 
