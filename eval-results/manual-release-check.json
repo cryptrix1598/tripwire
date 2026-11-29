@@ -1,0 +1,21 @@
+{
+  "ranAt": "2026-11-28",
+  "where": "the author's own Chrome on Windows, by hand (not automated)",
+  "build": "release/tripwire-chrome.zip, installed with Load unpacked (extension ID hchccgnaaficboghbjihnhgjioidaphf)",
+  "status": {
+    "firebaseConfigured": true,
+    "onDevice": "available",
+    "offscreenDocument": {
+      "promptApiPresent": true,
+      "onDevice": "available"
+    },
+    "appCheckToken": "valid",
+    "online": true
+  },
+  "observed": [
+    "Setup opened on install (step 1 of 3).",
+    "Practice scam pages were paused; a click on the page while it was being checked was held and did not go through.",
+    "The first check after the extension was reloaded took about 30 s while Gemini Nano loaded (a cold start); this led to the rules' caution after 5 s and the 8 s cap on each on-device call.",
+    "On the tech-support page the call and download links were handled; this led to the instant rules check on phone and download links (about 80 ms in the automated rerun, nothing downloaded)."
+  ]
+}
