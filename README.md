@@ -34,7 +34,7 @@ page, email or phone call
 | --- | --- | --- | --- |
 | Gemini Nano in the built extension, 50 messages | 25 / 25 | 0 / 25 | 3,664 bytes, all redacted first |
 | Cloud only (no on-device model) | 25 / 25 | 0 / 25 | 23,330 bytes, all redacted first |
-| Phone-call check, Gemini Nano first, 20 calls (latest run; 7 decided on the device, 13 sent redacted to the cloud) | 12 / 12 | 0 / 8 | |
+| Phone-call check, Gemini Nano first, 20 calls (latest run; 7 decided on the device, 8 sent redacted to the cloud, 5 that asked for nothing answered with nothing sent) | 12 / 12 | 0 / 8 | |
 | Held-out scams, 27 real websites and 12 everyday messages, Gemini Nano first | 28 / 28 | 0 / 39 | |
 | The newest held-out round on its first run, before any fix (round four) | 8 / 10 | 0 / 10 | |
 | The same held-out set, no Gemini Nano (cloud-only path) | 27 / 28 flagged (26 paused) | 1 / 39 (a Wikipedia article on wire transfers, decided by the rules after the free cloud quota ran out) | |
@@ -399,7 +399,7 @@ Stated plainly so nobody is surprised:
 - **Now verified: the release build in a person's own Chrome.** On 28 Nov 2026 the release zip was installed by hand with Load unpacked in an ordinary Chrome (not an automated one): the status check showed the App Check token valid through the hosted page and Gemini Nano available, and practice pages were paused ([eval-results/manual-release-check.json](eval-results/manual-release-check.json)). That session found two problems, both fixed the same day: a cold start of Gemini Nano took about 30 s, and phone and download links waited for the model.
 - **Chrome Web Store.** Submitted on 28 Nov 2026, in review (Google flagged it for an in-depth review because it runs on all sites). The store build gets App Check tokens from the hosted page like the zip does; until it is live, install [release/tripwire-chrome.zip](release/tripwire-chrome.zip).
 - **A family member answering a hold, end to end.** The security rules are tested on the emulator (only an approved family member, only "let it go through" or "keep it on hold", only while it runs) and the extension and both family apps build, but nobody has yet answered a real hold from a phone against the live project.
-- **More cloud quota.** Remembering answers and resting after "over quota" stretch the free tier; a paid plan, or per-user limits set in the Firebase console, are account decisions that have not been made.
+- **More cloud quota.** Remembering answers and resting after "over quota" stretch the free tier; for judging, the project moved to the pay-as-you-go Blaze plan with a $10 budget alert (30 Nov), so bursts no longer hit the free-tier limit.
 - **Real users.** Nobody in the target age group has used it yet.
 - **Scale.** The corpora are small (50 tuning samples, 28 held-out scams, 27 real websites and 12 everyday messages). They are enough to catch design mistakes, as above, not to state an accuracy figure.
 - **Speed.** A check takes about 3 to 4 seconds on the device and 5 to 7 seconds when the cloud is also asked, on a desktop with an RTX 4060; the first check after Chrome starts can take 20 to 30 seconds while Gemini Nano loads. A click on the page waits for the check, the built-in rules show a caution if the model has not answered in 5 seconds, and phone and download links are checked by the rules at once.
