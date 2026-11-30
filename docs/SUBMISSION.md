@@ -103,7 +103,7 @@ TypeScript (strict), Manifest V3 with WXT, React, Shadow DOM for the in-page UI,
 | Same set, simple rules only | 3 / 28 | 0 / 39 |
 | Newest round, first run, before any fix | 8 / 10 | 0 / 10 |
 | Main corpus in the built extension | 25 / 25 | 0 / 25 |
-| Phone calls described by taps, Gemini Nano | 12 / 12 | 0 / 8 |
+| Phone calls described by taps, Gemini Nano first | 12 / 12 | 0 / 8 |
 | Public SMS data we did not write (UCI, 300 texts) | 37 / 150 spam (most of the rest are ads) | 0 / 150 |
 
 **Privacy, measured:** on the main corpus, 3,664 redacted bytes left the computer, against 23,330 with no on-device model: about 84 percent less, with the same detection.

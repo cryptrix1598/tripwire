@@ -34,7 +34,7 @@ page, email or phone call
 | --- | --- | --- | --- |
 | Gemini Nano in the built extension, 50 messages | 25 / 25 | 0 / 25 | 3,664 bytes, all redacted first |
 | Cloud only (no on-device model) | 25 / 25 | 0 / 25 | 23,330 bytes, all redacted first |
-| Phone-call check, Gemini Nano, 20 calls (latest run) | 12 / 12 | 0 / 8 | |
+| Phone-call check, Gemini Nano first, 20 calls (latest run; 7 decided on the device, 13 sent redacted to the cloud) | 12 / 12 | 0 / 8 | |
 | Held-out scams, 27 real websites and 12 everyday messages, Gemini Nano first | 28 / 28 | 0 / 39 | |
 | The newest held-out round on its first run, before any fix (round four) | 8 / 10 | 0 / 10 | |
 | The same held-out set, no Gemini Nano (cloud-only path) | 27 / 28 flagged (26 paused) | 1 / 39 (a Wikipedia article on wire transfers, decided by the rules after the free cloud quota ran out) | |
@@ -329,7 +329,7 @@ In the built extension (the latest run, 27 Nov, [eval-results/extension-on-devic
 
 ### Held-out test, and what it found
 
-[corpus/holdout.json](corpus/holdout.json): scam messages that were never used for tuning (longer and quieter than the main corpus), and 36 real public pages fetched live: official advice about scams (IRS, SSA, CFPB, Apple, USPS, GOV.UK), remote-access vendors, Wikipedia articles on tech support scams, gift cards and wire transfers, a gift-card buying guide, Bitcoin's own explainer, news, and (added after an outside review asked for them) pages where people really do sign in and pay: banks, the IRS payments page, Social Security and Medicare account pages, parcel tracking, a money-transfer service, a crypto exchange and a vehicle-registration renewal page. Run with `node scripts/holdout.mjs`.
+[corpus/holdout.json](corpus/holdout.json): scam messages that were never used for tuning (longer and quieter than the main corpus), and 36 real public pages fetched live (27 counted; 9 could not be fetched or were blocked, listed below): official advice about scams (IRS, SSA, CFPB, Apple, USPS, GOV.UK), remote-access vendors, Wikipedia articles on tech support scams, gift cards and wire transfers, a gift-card buying guide, Bitcoin's own explainer, news, and (added after an outside review asked for them) pages where people really do sign in and pay: banks, the IRS payments page, Social Security and Medicare account pages, parcel tracking, a money-transfer service, a crypto exchange and a vehicle-registration renewal page. Run with `node scripts/holdout.mjs`.
 
 | Run | Scams flagged | False alarms on real pages | Check time when a model ran |
 | --- | --- | --- | --- |
