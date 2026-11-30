@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Tripwire: a calm second look before you act",
   "description": "Steps in at the exact moment you are about to fall for a scam. Checks pages privately on your own computer first.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "short_name": "Tripwire",
   "icons": {
     "16": "icon/16.png",

@@ -14,10 +14,10 @@ Copy for the #BuildHybridAI 2026 submission form, plus a script for the demo vid
 
 | Verified (results files in `eval-results/`) | Not verified yet |
 | --- | --- |
-| Gemini Nano held-out set on the final code: 28/28 scams, 0/39 false alarms (the newest round, on its first run before any fix: 8/10) | Use by people in the target age group |
-| Cloud-only on the final code: 27/28, 1 caution on a Wikipedia page after a quota failure | The Android app on a real phone (it builds and its 38 tests pass) |
+| Gemini Nano held-out set (28 Nov): 28/28 scams, 0/39 false alarms (the newest round, on its first run before any fix: 8/10) | Use by people in the target age group |
+| Cloud-only (28 Nov): 27/28, 1 caution on a Wikipedia page after a quota failure | The Android app on a real phone (it builds and its 38 tests pass) |
 | The release zip in a person's own Chrome (by hand, 28 Nov): App Check token valid, Gemini Nano available, practice pages paused |
-| Main corpus in the built extension: 25/25, 0/25, 3,664 vs 23,330 bytes sent (both on the final code) | Chrome Web Store install (submitted, in review) |
+| Main corpus in the built extension: 25/25, 0/25, 3,664 vs 23,330 bytes sent (27-28 Nov) | Chrome Web Store install (submitted, in review) |
 | 295 unit tests, 42 security-rules tests, 16-step browser run with 0 accessibility problems, live checks against the real Firebase project | Webmail on real mailboxes |
 
 ## In three lines
@@ -98,7 +98,7 @@ TypeScript (strict), Manifest V3 with WXT, React, Shadow DOM for the in-page UI,
 
 | Test (results files in [eval-results/](https://github.com/cryptrix1598/tripwire/tree/main/eval-results)) | Scams caught | False alarms |
 | --- | --- | --- |
-| Held-out set, Gemini Nano first, final code | 28 / 28 | 0 / 39 (27 real websites, 12 everyday messages) |
+| Held-out set, Gemini Nano first (28 Nov) | 28 / 28 | 0 / 39 (27 real websites, 12 everyday messages) |
 | Same set, no Gemini Nano (cloud only) | 27 / 28 | 1 / 39 (a caution from the rules after a quota failure) |
 | Same set, simple rules only | 3 / 28 | 0 / 39 |
 | Newest round, first run, before any fix | 8 / 10 | 0 / 10 |
@@ -167,7 +167,7 @@ No account or password is needed.
 1. Quickest, nothing to install: open https://tripwire-buildhybridai.web.app/demo/ and follow the four-step tour.
 2. The full extension: download https://github.com/cryptrix1598/tripwire/raw/main/release/tripwire-chrome.zip and unzip it. In Chrome 139 or later on a desktop, open chrome://extensions, turn on Developer mode, click "Load unpacked" and choose the unzipped folder. (Once the Chrome Web Store listing is live, install from https://chromewebstore.google.com/detail/kogkolidoemfofpfppmifbmogipahagn instead.)
 3. Open the practice pages at https://tripwire-buildhybridai.web.app/demo/ and try the fake bank, gift card, tech support, crypto and bank transfer pages. Every page is invented; nothing real is charged or downloaded.
-4. Gemini Nano runs on the device if your computer supports it. The first check after Chrome starts can take 20 to 30 seconds while Nano loads: Tripwire holds a click for up to 10 seconds, and its built-in rules show a caution after 5 if the page looks wrong. Without Nano, Tripwire uses the redacted cloud path, and the pause says which path it took.
+4. To see the on-device path: Chrome 139 or later on a desktop with about 22 GB of free disk and either more than 4 GB of video memory or 16 GB of RAM with 4 or more cores. Turn on chrome://flags/#prompt-api-for-gemini-nano-multimodal-input, restart Chrome, then press "Get private checking ready" on Tripwire's setup screen 2 to download the model. The first check after Chrome starts can take 20 to 30 seconds while Nano loads: Tripwire holds a click for up to 10 seconds, and its built-in rules show a caution after 5 if the page looks wrong. Without Nano, Tripwire uses the redacted cloud path, and the pause says which path it took.
 5. Optional, the family page: Tripwire's settings show an eight-digit code. Enter it at https://tripwire-buildhybridai.web.app, then tap "Yes, allow" on the computer.
 
 **Provide a URL to your open-source license within your code repository:** https://github.com/cryptrix1598/tripwire/blob/main/LICENSE (Apache-2.0; also shown in the repository's About section).
@@ -184,7 +184,7 @@ No account or password is needed.
 | --- | --- | --- |
 | 1 | `store/framed-1.png` | A fake bank page asks for a card number and PIN. Tripwire pauses it, checked by Gemini Nano on the computer; nothing was sent. |
 | 2 | `store/framed-2.png` | A new recipient on the person's real bank: "Is someone on the phone telling you to move money?" and a five-minute hold. |
-| 3 | `store/framed-3.png` | Someone on the phone? Tap who they say they are and what they want; Gemini Nano answers "Hang up now." |
+| 3 | `store/framed-3.png` | Someone on the phone? Tap who they say they are and what they want, and get "Hang up now" at once, with the reasons a moment later. |
 | 4 | `store/framed-4.png` | The family page shows that Tripwire stepped in (the time, the kind of scam, whether they stopped), never the page or email. |
 | 5 | `store/framed-5.png` | Settings in plain words with large text: a three-step warning level and trusted sites. English, Spanish and French. |
 

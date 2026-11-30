@@ -335,7 +335,7 @@ In the built extension (the latest run, 27 Nov, [eval-results/extension-on-devic
 | --- | --- | --- | --- |
 | First run, original design | 6 / 10 | 0 / 16 | median 51 s |
 | After the fixes below | **16 / 16** | **0 / 28** | **median 3.7 s, 90th percentile 7.4 s** |
-| Latest run, all three rounds, on the final code (28 Nov, [eval-results/holdout/2026-11-28T20-17-21-439Z.json](eval-results/holdout/2026-11-28T20-17-21-439Z.json)) | **28 / 28** | **0 / 39** | median 3.2 s, 90th percentile 5.7 s |
+| Latest run, all three rounds (28 Nov, [eval-results/holdout/2026-11-28T20-17-21-439Z.json](eval-results/holdout/2026-11-28T20-17-21-439Z.json)) | **28 / 28** | **0 / 39** | median 3.2 s, 90th percentile 5.7 s |
 | **The same set, built-in rules only, no AI** (`node scripts/holdout.mjs --rules`) | **3 / 28** | 0 / 39 | |
 | The same set on a computer **without** Gemini Nano (`--cloud-only`, plain Chromium: the stricter gate, then the redacted cloud check) | **27 / 28** flagged, 26 paused, on the final code (28 Nov, [cloud-only-2026-11-28T20-19-53-063Z.json](eval-results/holdout/cloud-only-2026-11-28T20-19-53-063Z.json)); 3 cloud calls hit the free quota and the rules decided instead | **1 / 39**: a Wikipedia article on wire transfers got a caution from the rules after a quota failure | |
 | Same, first run, before a quota backoff was added | 19 / 28 | 0 / 38 | |
