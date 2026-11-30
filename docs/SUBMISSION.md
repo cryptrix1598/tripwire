@@ -16,7 +16,7 @@ Copy for the #BuildHybridAI 2026 submission form, plus a script for the demo vid
 | --- | --- |
 | Gemini Nano held-out set (28 Nov): 28/28 scams, 0/39 false alarms (the newest round, on its first run before any fix: 8/10) | Use by people in the target age group |
 | Cloud-only (28 Nov): 27/28, 1 caution on a Wikipedia page after a quota failure | The Android app on a real phone (it builds and its 38 tests pass) |
-| The release zip in a person's own Chrome (by hand, 28 Nov): App Check token valid, Gemini Nano available, practice pages paused |
+| The release zip in a person's own Chrome (by hand, 28 Nov): App Check token valid, Gemini Nano available, practice pages paused | |
 | Main corpus in the built extension: 25/25, 0/25, 3,664 vs 23,330 bytes sent (27-28 Nov) | Chrome Web Store install (submitted, in review) |
 | 295 unit tests, 42 security-rules tests, 16-step browser run with 0 accessibility problems, live checks against the real Firebase project | Webmail on real mailboxes |
 
